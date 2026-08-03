@@ -27,7 +27,7 @@ import {
   writeCachedRelease,
   type GitHubRelease,
 } from './download';
-import { rememberTwclid, trackDownload } from './conversion';
+import { rememberTwclid, trackDownload, trackVisit } from './conversion';
 
 export type RouteName = 'home' | 'getting-started' | 'faq' | 'not-found';
 
@@ -791,6 +791,10 @@ function Footer({ route }: { route: RouteName }) {
 function App({ initialRoute }: { initialRoute?: RouteName }) {
   const route = useMemo(() => initialRoute ?? currentRoute(), [initialRoute]);
   const { release, loading, fromCache } = useLatestRelease();
+
+  useEffect(() => {
+    trackVisit();
+  }, []);
 
   return (
     <main className="min-h-screen overflow-hidden bg-cream text-charcoal">
