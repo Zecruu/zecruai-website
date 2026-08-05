@@ -38,33 +38,33 @@ const contactEmail = 'mikedemchak135@gmail.com';
 const featureGroups = [
   {
     icon: Workflow,
-    title: 'Planner and coder missions',
-    body: 'A planner can break a project goal into scoped missions while coder agents implement, test, and report progress.',
+    title: 'Mission-based work',
+    body: 'Turn broad prompts into scoped software missions with goals, constraints, acceptance criteria, and a reviewable finish line.',
   },
   {
     icon: GitBranch,
-    title: 'Parallel local agents',
-    body: 'Run multiple agents against local project folders while keeping their work visible and reviewable.',
+    title: 'Assigned agents',
+    body: 'Put one agent on UI, another on tests, or a planner on review so parallel AI work stays owned instead of duplicated.',
   },
   {
     icon: BookOpenCheck,
-    title: 'First-run wizard',
-    body: 'Guided setup gets you from download to first agent in minutes: CLI checks, auth, project folder, and first prompt.',
+    title: 'Evidence-first reports',
+    body: 'Ask agents to report what changed and back it with tests, builds, browser checks, diffs, or terminal output.',
   },
   {
     icon: BrainCircuit,
-    title: 'Project memory',
-    body: 'Durable notes and mission summaries help later work remember constraints, decisions, and product context.',
+    title: 'Reviewable history',
+    body: 'Keep mission summaries, project decisions, changed files, and reopen paths out of endless chat scroll.',
   },
   {
     icon: TerminalSquare,
-    title: 'Use the CLIs you already trust',
-    body: 'Works with Claude Code, Codex CLI, and OpenAI-compatible bring-your-own providers.',
+    title: 'Provider-aware control',
+    body: 'Coordinate supported coding CLIs and API-direct providers while model traffic follows the tools and accounts you connect.',
   },
   {
     icon: HardDrive,
-    title: 'Cloud command center',
-    body: 'Use the web and mobile surfaces for relay, restart, activity, and needs-review decisions when you are away from the desktop.',
+    title: 'Local-first workspace',
+    body: 'Work from your desktop project folders with visible files, terminal output, browser state, git history, and agent reports.',
   },
 ];
 
@@ -113,7 +113,27 @@ const faqs = [
   {
     question: 'What is ZecruAI?',
     answer:
-      'ZecruAI is a desktop AI agent workspace for coding and building software. It helps you coordinate planner and coder agents across real project work.',
+      'ZecruAI is a local-first desktop command center for AI software development. It turns coding prompts into missions, assigns agents, tracks evidence, and keeps work reviewable.',
+  },
+  {
+    question: 'How is this different from one AI coding chat?',
+    answer:
+      'A chat is good for conversation. ZecruAI adds workflow: missions, assignment, isolated work, progress reports, verification evidence, and history tied to the original goal.',
+  },
+  {
+    question: 'What is a mission?',
+    answer:
+      'A mission is a concrete software task with goals, constraints, acceptance criteria, and a definition of done. Agents work against that mission and report what changed.',
+  },
+  {
+    question: 'Do planner and coder agents make the work autonomous?',
+    answer:
+      'No. Planner and coder roles add accountability. A planner can shape or review the work while coder agents implement, but the user still reviews evidence before accepting changes.',
+  },
+  {
+    question: 'Does ZecruAI eliminate hallucinations?',
+    answer:
+      'No. ZecruAI reduces hallucination risk by grounding work in plans, mission requirements, verification steps, reports, diffs, and human review.',
   },
   {
     question: 'How do downloads work?',
@@ -123,7 +143,7 @@ const faqs = [
   {
     question: 'What model access do I need?',
     answer:
-      'Use the coding CLI, subscription, or API provider you choose. ZecruAI coordinates the workspace; model and provider usage is billed by your provider unless a plan explicitly says otherwise.',
+      'Use a supported coding CLI, subscription, or API provider you choose. ZecruAI coordinates the workspace; model and provider usage is billed by your provider unless a plan explicitly says otherwise.',
   },
   {
     question: 'Which platforms are supported?',
@@ -132,17 +152,17 @@ const faqs = [
   {
     question: 'What does the Cloud plan cover?',
     answer:
-      'Cloud features cover coordination, relay, history, mobile command center, activity, restart, and needs-review or plan-approval flows. They do not automatically include hosted model usage.',
+      'Cloud features cover coordination, relay, history, mobile command-center access, activity, restart, and needs-review or plan-approval flows. They do not automatically include hosted model usage.',
   },
   {
     question: 'What project context can providers see?',
     answer:
-      'The product is designed around local project work and explicit provider connections. Your selected provider can receive the prompts and code context an agent sends for a task.',
+      'ZecruAI is built around local project work and explicit provider connections. Your selected provider can receive the prompts and code context an agent sends for a task.',
   },
   {
     question: 'Can I coordinate multiple agents?',
     answer:
-      'Yes. ZecruAI supports planner/coder coordination, progress reports, plan approvals, and multi-agent workflows for larger software tasks.',
+      'Yes. ZecruAI can coordinate multiple agents around one project, with direct assignment and mission history to make ownership and overlap easier to review.',
   },
 ];
 
@@ -278,19 +298,21 @@ function HomePage({
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:py-20">
           <div className="flex flex-col justify-center">
             <h1 className="max-w-4xl text-5xl font-semibold leading-tight text-charcoal sm:text-6xl lg:text-7xl">
-              ZecruAI is the command center for AI coding agents.
+              Run AI coding agents like a coordinated software team.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-800">
-              Coordinate planner and coder agents from a desktop workspace, route work across local
-              projects, and keep review decisions visible across desktop, web, and mobile.
+              ZecruAI turns prompts into missions, assigns agents, verifies changes, and keeps
+              every result tied to a reviewable workflow.
             </p>
             <p className="mt-4 max-w-2xl text-base leading-7 text-stone-700">
-              Use Claude Code, Codex-style workflows, or your own OpenAI-compatible providers.
-              ZecruAI Cloud covers coordination, relay, history, and mobile command-center
-              features; model usage stays with the provider you choose.
+              Coordinate supported coding CLIs and API-direct models from a local-first desktop
+              workspace, with provider traffic governed by the tools and accounts you connect.
             </p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <DownloadButtons release={release} loading={loading} />
+              <a className="text-link justify-center sm:justify-start" href="#mission-flow">
+                See how missions work <ArrowUpRight className="h-4 w-4" />
+              </a>
             </div>
             <p className="mt-3 text-sm text-stone-600">
               {releaseVersion
@@ -315,45 +337,78 @@ function HomePage({
               <div className="rounded-md border border-clay/30 bg-clay/10 p-4">
                 <div className="mb-2 flex items-center gap-2 text-sm font-medium text-clay">
                   <CheckCircle2 className="h-4 w-4" />
-                  Planner
+                  Mission
                 </div>
                 <p className="text-sm leading-6 text-stone-800">
-                  Split the work into parallel missions, put each agent on a branch, then review
-                  and merge changes from the app.
+                  Refactor the download flow without breaking release lookup, analytics, or
+                  conversion tracking. Report tests, build output, and file changes.
                 </p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-md border border-line bg-panelSoft p-4">
                   <GitBranch className="mb-3 h-5 w-5 text-sky" />
-                  <h2 className="text-sm font-semibold text-charcoal">Isolated branches</h2>
+                  <h2 className="text-sm font-semibold text-charcoal">Assigned coder</h2>
                   <p className="mt-2 text-sm leading-6 text-stone-700">
-                    Agents do their work in separate worktrees so parallel edits stay reviewable.
+                    One agent owns the implementation so progress, blockers, and edits stay tied
+                    to the mission.
                   </p>
                 </div>
                 <div className="rounded-md border border-line bg-panelSoft p-4">
                   <Database className="mb-3 h-5 w-5 text-amber" />
-                  <h2 className="text-sm font-semibold text-charcoal">Memory</h2>
+                  <h2 className="text-sm font-semibold text-charcoal">Evidence</h2>
                   <p className="mt-2 text-sm leading-6 text-stone-700">
-                    Durable project facts and mission summaries keep later turns grounded.
+                    The result is reviewed against diffs, terminal output, tests, browser checks,
+                    and acceptance criteria.
                   </p>
                 </div>
               </div>
               <div className="rounded-md border border-line bg-[#2f2924] p-4 font-mono text-sm text-[#fff7ed]">
                 <p className="text-amber">agent bus</p>
-                <p className="mt-2">planner -&gt; coder: build the getting-started page</p>
-                <p className="mt-1">coder -&gt; planner: tests green, branch pushed</p>
+                <p className="mt-2">planner -&gt; coder: implement the mission</p>
+                <p className="mt-1">coder -&gt; planner: changed App.tsx, gate passed</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <ProblemSection />
+      <MissionFlowSection route={route} />
       <ProductShowcaseSection />
       <FeatureSection />
       <PricingSection />
-      <MissionFlowSection route={route} />
       <FinalCta release={release} loading={loading} />
     </>
+  );
+}
+
+function ProblemSection() {
+  return (
+    <section className="border-b border-line px-5 py-16 sm:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+        <div>
+          <p className="section-kicker">One chat is not a workflow</p>
+          <h2 className="section-title">AI coding breaks down when the goal, proof, and history live in a scrollback.</h2>
+          <p className="section-copy">
+            A single chat can answer questions, but real software work needs ownership, review,
+            and evidence. ZecruAI adds the missing structure around agent work.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {[
+            'The model loses track of the goal.',
+            'It says a fix works without proving it.',
+            'Parallel edits overlap without clear ownership.',
+            'Useful decisions disappear into chat history.',
+          ].map((problem) => (
+            <div key={problem} className="flex gap-3 rounded-md border border-line bg-panel p-4">
+              <CircleHelp className="mt-1 h-5 w-5 shrink-0 text-clay" />
+              <p className="text-sm leading-6 text-stone-800">{problem}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -364,10 +419,10 @@ function ProductShowcaseSection() {
         <div className="grid gap-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
           <div>
             <p className="section-kicker">Product tour</p>
-            <h2 className="section-title">Real setup, real mission control.</h2>
+            <h2 className="section-title">Mission control for real project folders.</h2>
             <p className="section-copy">
-              ZecruAI brings local agents, CLI setup, planner review, and cloud command-center
-              access into one workspace built for software teams that want visibility.
+              ZecruAI brings local agents, CLI setup, planner review, browser verification, and
+              command-center access into one workspace built for software teams that want control.
             </p>
           </div>
           <p className="text-sm leading-6 text-stone-700 lg:max-w-xl lg:justify-self-end">
@@ -388,8 +443,8 @@ function ProductShowcaseSection() {
             </div>
             <figcaption className="showcase-caption">
               <span className="showcase-label">Mission control</span>
-              Coordinate planner and coder agents from a desktop workspace, with project status,
-              local tools, and review actions close at hand.
+              Coordinate planner and coder agents from a desktop workspace, with active missions,
+              local tools, terminal output, and review actions close at hand.
             </figcaption>
           </figure>
 
@@ -420,10 +475,10 @@ function FeatureSection() {
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
           <p className="section-kicker">Why it exists</p>
-          <h2 className="section-title">Coordinate real coding work without handing control to a cloud IDE.</h2>
+          <h2 className="section-title">Built for agent work you can inspect before accepting.</h2>
           <p className="section-copy">
-            ZecruAI keeps agents, project folders, provider credentials, and local config on your
-            machine while giving them enough protocol to work as a team.
+            ZecruAI reduces hallucination risk by forcing agent work through planning, evidence,
+            and review. The point is not blind trust. The point is making the model show its work.
           </p>
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -446,11 +501,11 @@ function PricingSection() {
       <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <p className="section-kicker">Plans and providers</p>
-          <h2 className="section-title">Coordination from ZecruAI. Models from the providers you choose.</h2>
+          <h2 className="section-title">Use the right model for each job without betting on only one.</h2>
           <p className="section-copy">
             ZecruAI Cloud is for coordination, relay, history, mobile command-center access, and
-            review workflows. Model usage remains tied to your Claude, Codex, or API provider
-            account unless a plan explicitly says otherwise.
+            review workflows. Model usage remains tied to the supported CLIs and API providers
+            you choose unless a plan explicitly says otherwise.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
@@ -467,7 +522,7 @@ function PricingSection() {
           <article className="pricing-card">
             <Workflow className="h-6 w-6 text-amber" />
             <h3>Cloud command center</h3>
-            <p>Use relay, restart, activity, history, and plan approvals when you are away.</p>
+            <p>Use relay, restart, activity, history, needs-review, and plan approvals when you are away.</p>
           </article>
         </div>
       </div>
@@ -477,22 +532,29 @@ function PricingSection() {
 
 function MissionFlowSection({ route }: { route: RouteName }) {
   const steps = [
-    'Describe the software outcome you want and let a planner shape the work.',
-    'Send scoped missions to coder agents that can inspect, edit, test, and report.',
-    'Approve plans, restart stuck agents, and review activity from desktop, web, or mobile.',
+    'Create a mission with the software outcome, constraints, and acceptance criteria.',
+    'Assign the best-fit agent for the task instead of broadcasting vague work.',
+    'Let the agent inspect, edit, run commands, and keep progress visible.',
+    'Review the agent report against changed files, diffs, terminal output, and mission goals.',
+    'Verify with tests, builds, browser checks, or focused diagnostics where they apply.',
+    'Close the mission or reopen it with new requirements while preserving the old record.',
   ];
 
   return (
-    <section className="border-b border-line px-5 py-16 sm:px-8">
+    <section id="mission-flow" className="border-b border-line px-5 py-16 sm:px-8">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <p className="section-kicker">How missions flow</p>
-          <h2 className="section-title">Planner first, coders scoped, progress visible.</h2>
+          <h2 className="section-title">Create, assign, verify, then close or reopen.</h2>
+          <p className="section-copy">
+            Planner and coder separation is accountability, not magic autonomy. Planning,
+            implementation, verification, and review are separate steps you can see.
+          </p>
           <a className="text-link mt-5" href={routeHref(route, 'getting-started')}>
             Start your first mission <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
-        <div className="grid gap-4">
+        <div className="grid gap-4 md:grid-cols-2">
           {steps.map((step, index) => (
             <div key={step} className="flex gap-4 rounded-md border border-line bg-panel p-5">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-clay text-sm font-bold text-paper">
@@ -527,8 +589,9 @@ function GettingStartedPage({
                 From download to your first agent.
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-stone-800">
-                ZecruAI's first-run wizard mirrors the real path: install the app, connect Claude
-                Code or Codex CLI, pick a project folder, then launch your first coding agent.
+                ZecruAI's first-run wizard mirrors the real path: install the app, connect a
+                supported coding CLI or provider, pick a project folder, then launch your first
+                mission.
               </p>
             </div>
             <div className="rounded-lg border border-line bg-panel p-5">
@@ -637,8 +700,8 @@ function FAQPage({
                 Short answers before you install.
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-stone-800">
-                ZecruAI is a local-first desktop app for coordinating coding agents with the model
-                access you already pay for.
+                ZecruAI coordinates coding agents through missions, evidence, and review while
+                model access stays tied to the supported providers and tools you choose.
               </p>
             </div>
             <div className="rounded-lg border border-line bg-panel p-5">
@@ -743,13 +806,14 @@ function FinalCta({
           <div>
             <div className="mb-3 flex items-center gap-2 text-sm font-medium text-amber">
               <LockKeyhole className="h-4 w-4" />
-              Local-first and provider-owned
+              Local-first control
             </div>
             <h2 className="text-2xl font-semibold text-charcoal sm:text-3xl">
-              Download ZecruAI for Windows or macOS.
+              Download ZecruAI and run your first AI agent mission.
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-stone-700">
-              Start from the latest public release. Questions before launch or setup? Email
+              Work from your desktop project folders while ZecruAI coordinates agents, reports,
+              and review. Questions before launch or setup? Email
               {' '}
               <a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>.
             </p>
@@ -814,4 +878,3 @@ function App({ initialRoute }: { initialRoute?: RouteName }) {
 }
 
 export default App;
-
