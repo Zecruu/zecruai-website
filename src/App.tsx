@@ -197,6 +197,15 @@ const downloadExpectations = [
   'You stay in control of review and acceptance',
 ];
 
+const spineFrameFeatures = [
+  'Today’s Patients dashboard and check-in/check-out flow',
+  'Patient records, insurance, alerts, documents, and visit history',
+  'Scheduling and appointment organization',
+  'SOAP notes and Rose AI Scribe',
+  'Packages, checkout, ledger, and reporting workflows',
+  'Doctor and front-desk workflows',
+];
+
 export function currentRouteFromPath(pathname: string): RouteName {
   const path = pathname.toLowerCase();
   if (path.endsWith('/404.html')) return 'not-found';
@@ -446,6 +455,7 @@ function HomePage({
 
       <MissionLoopStrip />
       <ProblemSection />
+      <SpineFrameProofSection />
       <DifferentiationSection />
       <MissionFlowSection route={route} />
       <ProductShowcaseSection />
@@ -514,6 +524,140 @@ function ProblemSection() {
             <div key={problem} className="flex gap-3 rounded-md border border-line bg-panel p-4">
               <CircleHelp className="mt-1 h-5 w-5 shrink-0 text-clay" />
               <p className="text-sm leading-6 text-stone-800">{problem}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SpineFrameProofSection() {
+  return (
+    <section className="border-b border-line bg-panel/60 px-5 py-16 sm:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
+          <div>
+            <p className="section-kicker">Proof point</p>
+            <h2 className="section-title">Built with ZecruAI: SpineFrame</h2>
+            <p className="section-copy">
+              SpineFrame is a shipped AI-powered chiropractic practice-management SaaS. Its work
+              was organized through many ZecruAI missions instead of one long, unreviewable chat:
+              plan the work, assign the right agent, inspect changed files, run checks, then accept
+              or reopen.
+            </p>
+          </div>
+          <div className="rounded-lg border border-line bg-paper p-5">
+            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-clay">
+              From mission workflow to product surface
+            </p>
+            <p className="mt-3 text-sm leading-6 text-stone-700">
+              The screenshots pair ZecruAI mission structure with SpineFrame product screens for
+              patient operations, scheduling flow, and clinical workspace management.
+            </p>
+            <a
+              className="text-link mt-5"
+              href="https://www.spineframe.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              See SpineFrame live <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
+          <div className="grid gap-6">
+            <figure className="showcase-card">
+              <div className="showcase-image-shell aspect-[16/10]">
+                <img
+                  src="./screens/zecruai-spineframe-mission.png"
+                  alt="ZecruAI desktop showing a SpineFrame project mission with agent report and verification context."
+                  className="h-full w-full object-cover object-left-top"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="showcase-caption">
+                <span className="showcase-label">The task report</span>
+                ZecruAI keeps SpineFrame work tied to missions, reports, changed files, checks,
+                and review decisions so progress is inspectable before acceptance.
+              </figcaption>
+            </figure>
+
+            <figure className="showcase-card">
+              <div className="showcase-image-shell aspect-[16/10]">
+                <img
+                  src="./screens/zecruai-missions-modal.png"
+                  alt="ZecruAI Missions modal showing foundation context, active work, history, reports, assigned coders, and close or reopen actions."
+                  className="h-full w-full object-cover object-left-top"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="showcase-caption">
+                <span className="showcase-label">Mission structure</span>
+                Missions are visible as reviewable work items with foundation context, active work,
+                history, reports, status, reopen actions, and assigned coders.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="grid gap-6">
+            <figure className="showcase-card">
+              <div className="showcase-image-shell aspect-[16/9]">
+                <img
+                  src="./screens/spineframe-todays-patients.png"
+                  alt="SpineFrame Today's Patients dashboard with scheduled, checked-in, and checked-out patient columns."
+                  className="h-full w-full object-cover object-left-top"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="showcase-caption">
+                <span className="showcase-label">The shipped product</span>
+                SpineFrame surfaces daily patient flow, check-in/check-out work, scheduling, and
+                front-desk operations in a live SaaS interface.
+              </figcaption>
+            </figure>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              <figure className="showcase-card">
+                <div className="showcase-image-shell aspect-[4/3]">
+                  <img
+                    src="./screens/spineframe-patients.png"
+                    alt="SpineFrame Patients list showing patient records, insurance, record numbers, and action controls."
+                    className="h-full w-full object-cover object-left-top"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="showcase-caption">
+                  <span className="showcase-label">Patient records</span>
+                  Search, filter, edit, and review patient records from one operational workspace.
+                </figcaption>
+              </figure>
+
+              <figure className="showcase-card">
+                <div className="showcase-image-shell aspect-[4/3]">
+                  <img
+                    src="./screens/spineframe-edit-patient.png"
+                    alt="SpineFrame Edit Patient screen with profile, appointment, ledger, insurance, documents, and alerts tabs."
+                    className="h-full w-full object-cover object-left-top"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="showcase-caption">
+                  <span className="showcase-label">Clinical workspace</span>
+                  Patient details connect to appointments, ledger, insurance, documents, packages,
+                  marketing, and alerts.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {spineFrameFeatures.map((feature) => (
+            <div key={feature} className="flex gap-3 rounded-md border border-line bg-paper p-4">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-clay" />
+              <p className="text-sm leading-6 text-stone-700">{feature}</p>
             </div>
           ))}
         </div>
