@@ -44,7 +44,7 @@ const featureGroups = [
   {
     icon: GitBranch,
     title: 'Assigned agents',
-    body: 'Put one agent on UI, another on tests, or a planner on review so parallel AI work stays owned instead of duplicated.',
+    body: 'Put one software engineering agent on UI, another on tests, or a planner on review so parallel AI work stays owned instead of duplicated.',
   },
   {
     icon: BookOpenCheck,
@@ -116,9 +116,19 @@ const faqs = [
       'ZecruAI is a local-first desktop app for AI software development. Create missions, assign coding agents, review diffs and verification evidence, then accept the work yourself.',
   },
   {
+    question: 'Is ZecruAI an AI code editor or IDE?',
+    answer:
+      'ZecruAI is not trying to replace your AI code editor or AI IDE. It is the command center above your coding agents: plan missions, assign work, track reports, and review evidence before you accept changes.',
+  },
+  {
     question: 'How is this different from one coding chat or AI editor?',
     answer:
       'A single chat or editor helps you work with one assistant. ZecruAI is the control layer above your agents: assign missions, keep work owned, require reports, and review tests, builds, browser checks, and diffs before you ship.',
+  },
+  {
+    question: 'Can ZecruAI help build SaaS apps with AI coding agents?',
+    answer:
+      'Yes. ZecruAI helps developers organize SaaS app building with AI coding agents by turning product work into reviewable missions with assigned owners, changed files, verification steps, and accept-or-reopen decisions.',
   },
   {
     question: 'What is a mission?',
@@ -372,12 +382,12 @@ function HomePage({
           <div className="flex flex-col justify-center">
             <p className="section-kicker">Provider-neutral command center for AI coding agents</p>
             <h1 className="mt-3 max-w-4xl text-4xl font-semibold leading-tight text-charcoal sm:text-5xl lg:text-6xl">
-              Run your coding agents as one software team.
+              Run AI coding agents as one software team.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-800">
-              Keep using Claude Code, Codex, and compatible providers. ZecruAI plans missions,
-              assigns the right agent, tracks progress, and keeps diffs, tests, builds, and
-              browser checks reviewable.
+              Keep using Claude Code, Codex, and compatible providers. ZecruAI turns them into a
+              multi-agent coding workflow for AI software development: missions, assigned owners,
+              progress reports, diffs, tests, builds, and browser checks you can review.
             </p>
             <div id="download" className="mt-8 scroll-mt-24">
               <p className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-clay">
@@ -507,11 +517,12 @@ function ProblemSection() {
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
           <p className="section-kicker">The core pain</p>
-          <h2 className="section-title">One AI chat is not a software workflow.</h2>
+          <h2 className="section-title">One AI chat is not an agentic coding workflow.</h2>
           <p className="section-copy">
-            It is hard to know what changed, whether it was verified, and which model should do
-            what. ZecruAI adds mission structure, agent assignment, and reviewable evidence so
-            the work stays owned and inspectable.
+            An AI code editor or AI IDE can help write code, but it usually does not give you a
+            durable workflow for assigning agents, verifying changes, and deciding what to accept.
+            ZecruAI adds mission structure, agent assignment, and reviewable evidence so the work
+            stays owned and inspectable.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
@@ -538,13 +549,13 @@ function SpineFrameProofSection() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <div>
-            <p className="section-kicker">Proof point</p>
+            <p className="section-kicker">SaaS proof point</p>
             <h2 className="section-title">Built with ZecruAI: SpineFrame</h2>
             <p className="section-copy">
-              SpineFrame is a shipped AI-powered chiropractic practice-management SaaS. Its work
-              was organized through many ZecruAI missions instead of one long, unreviewable chat:
-              plan the work, assign the right agent, inspect changed files, run checks, then accept
-              or reopen.
+              SpineFrame is a shipped AI-powered chiropractic practice-management SaaS. It shows
+              how developers can build SaaS apps with AI coding agents when the work is organized
+              through many ZecruAI missions instead of one long, unreviewable chat: plan the work,
+              assign the right agent, inspect changed files, run checks, then accept or reopen.
             </p>
           </div>
           <div className="rounded-lg border border-line bg-paper p-5">
@@ -671,19 +682,19 @@ function DifferentiationSection() {
     <section className="border-b border-line px-5 py-14 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
-          <p className="section-kicker">Why not just one coding chat?</p>
-          <h2 className="section-title">An editor gives you an assistant. ZecruAI gives you control.</h2>
+          <p className="section-kicker">AI IDE vs command center</p>
+          <h2 className="section-title">An AI editor gives you an assistant. ZecruAI gives you control.</h2>
           <p className="section-copy">
             Keep using the models and coding tools you already trust. ZecruAI adds the missing
-            layer above them: missions, assignment, isolated project work, and evidence you can
-            review before accepting changes.
+            layer above an AI code editor or AI IDE: missions, assignment, isolated project work,
+            and evidence you can review before accepting changes.
           </p>
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
             {
               title: 'Above the agent layer',
-              body: 'ZecruAI coordinates supported agents and providers instead of asking you to bet the workflow on one assistant.',
+              body: 'ZecruAI coordinates supported agents and providers instead of asking you to bet the AI coding workflow on one assistant.',
             },
             {
               title: 'Multi-agent ownership',
