@@ -723,16 +723,17 @@ function ProductShowcaseSection() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
           <div>
-            <p className="section-kicker">Product tour</p>
-            <h2 className="section-title">Mission control for real project folders.</h2>
+            <p className="section-kicker">ZecruAI workflow</p>
+            <h2 className="section-title">See missions, reports, and review states in one workspace.</h2>
             <p className="section-copy">
-              ZecruAI brings local agents, CLI setup, planner review, browser verification, and
-              command-center access into one workspace built for software teams that want control.
+              ZecruAI keeps agentic coding work visible as structured missions instead of hiding
+              it in one long chat. Track foundation context, active work, completed reports,
+              assigned coders, and reopen decisions from the same desktop workspace.
             </p>
           </div>
           <p className="text-sm leading-6 text-stone-700 lg:max-w-xl lg:justify-self-end">
-            These are live product surfaces from the desktop app. The dashboard image is cropped
-            below the account bar so private account identifiers are not published.
+            These current proof screenshots focus on the mission system itself: how work is
+            structured, reported, reviewed, closed, or reopened.
           </p>
         </div>
 
@@ -740,32 +741,33 @@ function ProductShowcaseSection() {
           <figure className="showcase-card">
             <div className="showcase-image-shell aspect-[4/3] sm:aspect-[16/9] lg:aspect-[16/10]">
               <img
-                src="./screens/zecruai-dashboard-showcase.jpg"
-                alt="ZecruAI desktop dashboard showing the planner mission-control surface and local project workspace."
+                src="./screens/zecruai-missions-modal.png"
+                alt="ZecruAI Missions modal showing foundation context, active missions, history, reports, assigned coders, and reopen actions."
                 className="h-full w-full object-cover object-left-top"
                 loading="lazy"
               />
             </div>
             <figcaption className="showcase-caption">
-              <span className="showcase-label">Mission control</span>
-              Coordinate planner and coder agents from a desktop workspace, with active missions,
-              local tools, terminal output, and review actions close at hand.
+              <span className="showcase-label">Mission structure</span>
+              Foundation context, active missions, history, status pills, assigned coders, report
+              counts, close actions, reopen actions, and distillation stay visible as reviewable
+              work items.
             </figcaption>
           </figure>
 
           <figure className="showcase-card">
-            <div className="showcase-image-shell max-h-[760px] overflow-hidden">
+            <div className="showcase-image-shell aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5]">
               <img
-                src="./screens/zecruai-setup-showcase.jpg"
-                alt="ZecruAI setup wizard showing environment checks for Git, Node, npm, Claude, Codex, and deployment CLIs."
-                className="h-auto w-full"
+                src="./screens/zecruai-spineframe-mission.png"
+                alt="ZecruAI desktop showing a SpineFrame project mission with task report and verification context."
+                className="h-full w-full object-cover object-left-top"
                 loading="lazy"
               />
             </div>
             <figcaption className="showcase-caption">
-              <span className="showcase-label">Guided setup</span>
-              The first-run wizard checks real CLIs and gives clear install or login guidance
-              before you launch an agent.
+              <span className="showcase-label">Task report</span>
+              A completed mission ties the request to agent work, changed files, verification
+              evidence, and a clear review path before acceptance.
             </figcaption>
           </figure>
         </div>

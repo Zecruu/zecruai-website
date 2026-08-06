@@ -4,8 +4,11 @@ Drop real desktop screenshots into this folder before launch. Do not use mockups
 
 Current launch assets:
 
-- `zecruai-dashboard-showcase.jpg` - cropped below the account bar to remove private account identifiers before publishing.
-- `zecruai-setup-showcase.jpg` - compressed setup wizard / environment-check screenshot.
+- `zecruai-missions-modal.png` - sanitized Missions modal screenshot showing foundation context, active work, history, status, reports, assigned coders, and reopen actions.
+- `zecruai-spineframe-mission.png` - ZecruAI task/report screenshot from the SpineFrame project workflow.
+- `spineframe-todays-patients.png` - SpineFrame Today's Patients dashboard screenshot.
+- `spineframe-patients.png` - SpineFrame Patients list screenshot.
+- `spineframe-edit-patient.png` - SpineFrame Edit Patient screen screenshot.
 
 Older capture placeholders:
 
