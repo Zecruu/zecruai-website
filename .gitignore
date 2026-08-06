@@ -1,2 +1,9 @@
-﻿node_modules/
+node_modules/
 dist/
+.agentshive_*.md
+.mcp.json
+AGENTS.md
+MEMORY.md
+todo.md
+_mcp_*.json
+_mcp_*.txt
