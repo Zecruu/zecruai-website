@@ -26,7 +26,7 @@ function targetFile(fromFile, href) {
   const withoutHash = href.split('#')[0];
   if (!withoutHash) return fromFile;
   let resolved = path.resolve(path.dirname(fromFile), withoutHash);
-  if (href.endsWith('/')) {
+  if (withoutHash.endsWith('/')) {
     resolved = path.join(resolved, 'index.html');
   }
   return resolved;
