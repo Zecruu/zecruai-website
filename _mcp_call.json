@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"plan_task_update","arguments":{"plan_id":"0d6bae3f98d844ee9e4879028d9c8395","task_id":"hero","status":"running","coder_id":"groker"}}}

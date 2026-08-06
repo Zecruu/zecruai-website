@@ -59,7 +59,7 @@ const featureGroups = [
   {
     icon: TerminalSquare,
     title: 'Provider-aware control',
-    body: 'Coordinate supported coding CLIs and API-direct providers while model traffic follows the tools and accounts you connect.',
+    body: 'Connect Claude Code, Codex, or a compatible provider while ZecruAI coordinates the workflow around them.',
   },
   {
     icon: HardDrive,
@@ -105,7 +105,7 @@ const requirements = [
   {
     icon: KeyRound,
     title: 'Provider access',
-    body: 'Use Claude Code, Codex-style workflows, or OpenAI-compatible API providers you connect.',
+    body: 'Connect Claude Code, Codex, or a compatible provider account you choose.',
   },
 ];
 
@@ -113,12 +113,12 @@ const faqs = [
   {
     question: 'What is ZecruAI?',
     answer:
-      'ZecruAI is a local-first desktop command center for AI software development. It turns coding prompts into missions, assigns agents, tracks evidence, and keeps work reviewable.',
+      'ZecruAI is a local-first desktop app for AI software development. Create missions, assign coding agents, review diffs and verification evidence, then accept the work yourself.',
   },
   {
-    question: 'How is this different from one AI coding chat?',
+    question: 'How is this different from one coding chat or AI editor?',
     answer:
-      'A chat is good for conversation. ZecruAI adds workflow: missions, assignment, isolated work, progress reports, verification evidence, and history tied to the original goal.',
+      'A single chat or editor helps you work with one assistant. ZecruAI is the control layer above your agents: assign missions, keep work owned, require reports, and review tests, builds, browser checks, and diffs before you ship.',
   },
   {
     question: 'What is a mission?',
@@ -128,12 +128,17 @@ const faqs = [
   {
     question: 'Do planner and coder agents make the work autonomous?',
     answer:
-      'No. Planner and coder roles add accountability. A planner can shape or review the work while coder agents implement, but the user still reviews evidence before accepting changes.',
+      'No. Planner and coder roles add accountability. A planner can shape or review the work while coder agents implement, but you still review evidence before accepting changes.',
   },
   {
     question: 'Does ZecruAI eliminate hallucinations?',
     answer:
-      'No. ZecruAI reduces hallucination risk by grounding work in plans, mission requirements, verification steps, reports, diffs, and human review.',
+      'No. ZecruAI reduces hallucination risk through planning, evidence, and review. It does not guarantee bug-free output or replace human judgment.',
+  },
+  {
+    question: 'What happens after I download?',
+    answer:
+      'Install the free Windows or macOS desktop app, connect a supported coding CLI or API provider, open a local project, create a mission, and review agent reports before accepting changes.',
   },
   {
     question: 'How do downloads work?',
@@ -162,8 +167,34 @@ const faqs = [
   {
     question: 'Can I coordinate multiple agents?',
     answer:
-      'Yes. ZecruAI can coordinate multiple agents around one project, with direct assignment and mission history to make ownership and overlap easier to review.',
+      'Yes. Coordinate multiple agents and models from one workspace, with direct assignment and mission history so ownership and overlap stay reviewable.',
   },
+];
+
+const missionLoopSteps = [
+  {
+    title: 'Create mission',
+    body: 'Scope the outcome, constraints, and acceptance criteria.',
+  },
+  {
+    title: 'Assign agent',
+    body: 'Give the best-fit agent or model ownership of the work.',
+  },
+  {
+    title: 'Build and report',
+    body: 'The agent edits, runs checks, and reports what changed.',
+  },
+  {
+    title: 'Review and ship',
+    body: 'Inspect diffs, tests, builds, and browser evidence first.',
+  },
+];
+
+const downloadExpectations = [
+  'Free desktop download for Windows and macOS',
+  'Connect Claude Code, Codex, or a compatible provider',
+  'Open a local project and create a mission',
+  'You stay in control of review and acceptance',
 ];
 
 export function currentRouteFromPath(pathname: string): RouteName {
@@ -236,27 +267,56 @@ function useLatestRelease(): {
 function DownloadButtons({
   release,
   loading,
+  primaryLabel,
 }: {
   release: GitHubRelease | null;
   loading: boolean;
+  primaryLabel?: string;
 }) {
   const windows = makeDownloadLink(release, 'windows');
   const macos = makeDownloadLink(release, 'macos');
+  const windowsLabel = primaryLabel || windows.label;
   return (
     <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-      <a className="primary-button w-full sm:w-auto" href={windows.href} onClick={() => trackDownload('windows')}>
+      <a
+        className="primary-button w-full sm:w-auto"
+        href={windows.href}
+        onClick={() => trackDownload('windows')}
+      >
         <Download className="h-5 w-5" />
-        <span>{loading ? 'Checking Windows...' : windows.label}</span>
+        <span>{windowsLabel}</span>
       </a>
-      <a className="secondary-button w-full sm:w-auto" href={macos.href} onClick={() => trackDownload('macos')}>
+      <a
+        className="secondary-button w-full sm:w-auto"
+        href={macos.href}
+        onClick={() => trackDownload('macos')}
+      >
         <Download className="h-5 w-5" />
-        <span>{loading ? 'Checking macOS...' : macos.label}</span>
+        <span>{macos.label}</span>
       </a>
     </div>
   );
 }
 
+function DownloadConfidence() {
+  return (
+    <ul className="mt-5 grid gap-2 text-sm leading-6 text-stone-700 sm:grid-cols-2">
+      {downloadExpectations.map((item) => (
+        <li key={item} className="flex gap-2">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-clay" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Header({ route }: { route: RouteName }) {
+  const downloadHref = route === 'home'
+    ? '#download'
+    : route === 'not-found'
+      ? './#download'
+      : '../#download';
   return (
     <header className="border-b border-line bg-cream/95 backdrop-blur">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
@@ -270,6 +330,10 @@ function Header({ route }: { route: RouteName }) {
           </a>
           <a className="nav-link hidden sm:inline-flex" href={routeHref(route, 'faq')}>
             FAQ
+          </a>
+          <a className="primary-button hidden min-h-10 px-4 py-2 text-xs sm:inline-flex" href={downloadHref}>
+            <Download className="h-4 w-4" />
+            Download
           </a>
           <a className="icon-link" href={githubRepoUrl} aria-label="GitHub releases repository">
             <Github className="h-5 w-5" />
@@ -295,34 +359,42 @@ function HomePage({
   return (
     <>
       <section id="top" className="relative border-b border-line">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
           <div className="flex flex-col justify-center">
-            <h1 className="max-w-4xl text-5xl font-semibold leading-tight text-charcoal sm:text-6xl lg:text-7xl">
-              Run AI coding agents like a coordinated software team.
+            <p className="section-kicker">Provider-neutral command center for AI coding agents</p>
+            <h1 className="mt-3 max-w-4xl text-4xl font-semibold leading-tight text-charcoal sm:text-5xl lg:text-6xl">
+              Run your coding agents as one software team.
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-800">
-              ZecruAI turns prompts into missions, assigns agents, verifies changes, and keeps
-              every result tied to a reviewable workflow.
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-800">
+              Keep using Claude Code, Codex, and compatible providers. ZecruAI plans missions,
+              assigns the right agent, tracks progress, and keeps diffs, tests, builds, and
+              browser checks reviewable.
             </p>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-stone-700">
-              Coordinate supported coding CLIs and API-direct models from a local-first desktop
-              workspace, with provider traffic governed by the tools and accounts you connect.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <DownloadButtons release={release} loading={loading} />
-              <a className="text-link justify-center sm:justify-start" href="#mission-flow">
-                See how missions work <ArrowUpRight className="h-4 w-4" />
-              </a>
+            <div id="download" className="mt-8 scroll-mt-24">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-clay">
+                Download ZecruAI free
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <DownloadButtons
+                  release={release}
+                  loading={loading}
+                  primaryLabel="Download for Windows"
+                />
+                <a className="text-link justify-center sm:justify-start" href="#mission-loop">
+                  See how missions work <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+              <DownloadConfidence />
+              <p className="mt-3 text-sm text-stone-600">
+                {releaseVersion
+                  ? `Latest public release: ${releaseVersion}.`
+                  : 'If live lookup is unavailable, both buttons open the latest-release page.'}
+                {fromCache ? ' Version loaded from this browser session.' : ''}
+              </p>
             </div>
-            <p className="mt-3 text-sm text-stone-600">
-              {releaseVersion
-                ? `Latest public release: ${releaseVersion}.`
-                : 'If live lookup is unavailable, both buttons open the latest-release page.'}
-              {fromCache ? ' Version loaded from this browser session.' : ''}
-            </p>
           </div>
 
-          <div className="relative min-h-[440px] rounded-lg border border-line bg-panel p-4 shadow-glow">
+          <div className="relative min-h-[420px] rounded-lg border border-line bg-panel p-4 shadow-glow">
             <div className="flex items-center justify-between border-b border-line pb-4">
               <div className="flex items-center gap-2 text-sm text-stone-800">
                 <span className="h-3 w-3 rounded-full bg-coral" />
@@ -340,8 +412,8 @@ function HomePage({
                   Mission
                 </div>
                 <p className="text-sm leading-6 text-stone-800">
-                  Refactor the download flow without breaking release lookup, analytics, or
-                  conversion tracking. Report tests, build output, and file changes.
+                  Ship a signup fix: one request becomes assigned agent work, changed files,
+                  checks run, review evidence, and a clear decision to accept or reopen.
                 </p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -357,8 +429,8 @@ function HomePage({
                   <Database className="mb-3 h-5 w-5 text-amber" />
                   <h2 className="text-sm font-semibold text-charcoal">Evidence</h2>
                   <p className="mt-2 text-sm leading-6 text-stone-700">
-                    The result is reviewed against diffs, terminal output, tests, browser checks,
-                    and acceptance criteria.
+                    Review diffs, terminal output, tests, browser checks, and acceptance criteria
+                    before you ship.
                   </p>
                 </div>
               </div>
@@ -372,7 +444,9 @@ function HomePage({
         </div>
       </section>
 
+      <MissionLoopStrip />
       <ProblemSection />
+      <DifferentiationSection />
       <MissionFlowSection route={route} />
       <ProductShowcaseSection />
       <FeatureSection />
@@ -382,29 +456,105 @@ function HomePage({
   );
 }
 
+function MissionLoopStrip() {
+  return (
+    <section id="mission-loop" className="scroll-mt-24 border-b border-line bg-panel/70 px-5 py-10 sm:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="section-kicker">Mission loop</p>
+            <h2 className="mt-2 text-2xl font-semibold text-charcoal sm:text-3xl">
+              From prompt to reviewable ship path.
+            </h2>
+          </div>
+          <p className="max-w-xl text-sm leading-6 text-stone-700">
+            ZecruAI sits above the coding agents and providers you already use. Planning,
+            assignment, evidence, and review reduce hallucination risk instead of trusting
+            confident model output alone.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {missionLoopSteps.map((step, index) => (
+            <div key={step.title} className="rounded-md border border-line bg-paper p-4">
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-clay text-sm font-bold text-paper">
+                  {index + 1}
+                </span>
+                <h3 className="text-base font-semibold text-charcoal">{step.title}</h3>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-stone-700">{step.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ProblemSection() {
   return (
-    <section className="border-b border-line px-5 py-16 sm:px-8">
+    <section className="border-b border-line px-5 py-14 sm:px-8">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
-          <p className="section-kicker">One chat is not a workflow</p>
-          <h2 className="section-title">AI coding breaks down when the goal, proof, and history live in a scrollback.</h2>
+          <p className="section-kicker">The core pain</p>
+          <h2 className="section-title">One AI chat is not a software workflow.</h2>
           <p className="section-copy">
-            A single chat can answer questions, but real software work needs ownership, review,
-            and evidence. ZecruAI adds the missing structure around agent work.
+            It is hard to know what changed, whether it was verified, and which model should do
+            what. ZecruAI adds mission structure, agent assignment, and reviewable evidence so
+            the work stays owned and inspectable.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           {[
-            'The model loses track of the goal.',
-            'It says a fix works without proving it.',
-            'Parallel edits overlap without clear ownership.',
-            'Useful decisions disappear into chat history.',
+            'The model loses the goal inside a long chat thread.',
+            'It claims a fix works without tests, builds, or browser proof.',
+            'Parallel agents collide when nobody owns the mission.',
+            'Useful decisions vanish into scrollback instead of mission history.',
           ].map((problem) => (
             <div key={problem} className="flex gap-3 rounded-md border border-line bg-panel p-4">
               <CircleHelp className="mt-1 h-5 w-5 shrink-0 text-clay" />
               <p className="text-sm leading-6 text-stone-800">{problem}</p>
             </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function DifferentiationSection() {
+  return (
+    <section className="border-b border-line px-5 py-14 sm:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="max-w-3xl">
+          <p className="section-kicker">Why not just one coding chat?</p>
+          <h2 className="section-title">An editor gives you an assistant. ZecruAI gives you control.</h2>
+          <p className="section-copy">
+            Keep using the models and coding tools you already trust. ZecruAI adds the missing
+            layer above them: missions, assignment, isolated project work, and evidence you can
+            review before accepting changes.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {[
+            {
+              title: 'Above the agent layer',
+              body: 'ZecruAI coordinates supported agents and providers instead of asking you to bet the workflow on one assistant.',
+            },
+            {
+              title: 'Multi-agent ownership',
+              body: 'Assign the best-fit agent or model for UI, tests, review, or implementation so parallel work stays accountable.',
+            },
+            {
+              title: 'Evidence before acceptance',
+              body: 'Review diffs, tests, builds, browser checks, and mission history. Reduces hallucination risk through process, not guarantees.',
+            },
+          ].map((card) => (
+            <article key={card.title} className="feature-card">
+              <ShieldCheck className="h-6 w-6 text-clay" />
+              <h3 className="mt-5 text-lg font-semibold text-charcoal">{card.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-stone-700">{card.body}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -504,8 +654,8 @@ function PricingSection() {
           <h2 className="section-title">Use the right model for each job without betting on only one.</h2>
           <p className="section-copy">
             ZecruAI Cloud is for coordination, relay, history, mobile command-center access, and
-            review workflows. Model usage remains tied to the supported CLIs and API providers
-            you choose unless a plan explicitly says otherwise.
+            review workflows. ZecruAI coordinates the agents; model usage remains tied to the
+            supported CLIs and API providers you choose unless a plan explicitly says otherwise.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
@@ -532,23 +682,33 @@ function PricingSection() {
 
 function MissionFlowSection({ route }: { route: RouteName }) {
   const steps = [
-    'Create a mission with the software outcome, constraints, and acceptance criteria.',
-    'Assign the best-fit agent for the task instead of broadcasting vague work.',
-    'Let the agent inspect, edit, run commands, and keep progress visible.',
-    'Review the agent report against changed files, diffs, terminal output, and mission goals.',
-    'Verify with tests, builds, browser checks, or focused diagnostics where they apply.',
-    'Close the mission or reopen it with new requirements while preserving the old record.',
+    {
+      title: 'Create the mission',
+      body: 'Write the outcome, constraints, and acceptance criteria so the agent has a finish line.',
+    },
+    {
+      title: 'Assign ownership',
+      body: 'Give the best-fit agent or model the job instead of broadcasting vague work to everyone.',
+    },
+    {
+      title: 'Agent builds and reports',
+      body: 'The agent inspects the repo, edits code, runs commands, and keeps progress visible.',
+    },
+    {
+      title: 'Review evidence and ship',
+      body: 'Check diffs, tests, builds, browser results, and mission history, then close or reopen.',
+    },
   ];
 
   return (
-    <section id="mission-flow" className="border-b border-line px-5 py-16 sm:px-8">
+    <section id="mission-flow" className="border-b border-line px-5 py-14 sm:px-8">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <p className="section-kicker">How missions flow</p>
-          <h2 className="section-title">Create, assign, verify, then close or reopen.</h2>
+          <h2 className="section-title">Create, assign, build, review.</h2>
           <p className="section-copy">
-            Planner and coder separation is accountability, not magic autonomy. Planning,
-            implementation, verification, and review are separate steps you can see.
+            Planner and coder separation is accountability, not magic autonomy. You stay in
+            control of review and acceptance while agents do the implementation work.
           </p>
           <a className="text-link mt-5" href={routeHref(route, 'getting-started')}>
             Start your first mission <ArrowUpRight className="h-4 w-4" />
@@ -556,11 +716,14 @@ function MissionFlowSection({ route }: { route: RouteName }) {
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           {steps.map((step, index) => (
-            <div key={step} className="flex gap-4 rounded-md border border-line bg-panel p-5">
+            <div key={step.title} className="flex gap-4 rounded-md border border-line bg-panel p-5">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-clay text-sm font-bold text-paper">
                 {index + 1}
               </span>
-              <p className="pt-1 text-base leading-7 text-stone-800">{step}</p>
+              <div>
+                <h3 className="text-base font-semibold text-charcoal">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-stone-700">{step.body}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -802,23 +965,30 @@ function FinalCta({
   return (
     <section className="px-5 py-16 sm:px-8">
       <div className="mx-auto max-w-7xl rounded-lg border border-line bg-panel p-6 sm:p-8">
-        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_auto] lg:items-center">
           <div>
             <div className="mb-3 flex items-center gap-2 text-sm font-medium text-amber">
               <LockKeyhole className="h-4 w-4" />
-              Local-first control
+              Local-first desktop control
             </div>
             <h2 className="text-2xl font-semibold text-charcoal sm:text-3xl">
-              Download ZecruAI and run your first AI agent mission.
+              Download ZecruAI free and run your first mission.
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-stone-700">
-              Work from your desktop project folders while ZecruAI coordinates agents, reports,
-              and review. Questions before launch or setup? Email
+              Install the desktop app, connect Claude Code, Codex, or a compatible provider, open
+              a local project, and review agent evidence before you accept changes. Questions? Email
               {' '}
               <a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>.
             </p>
+            <DownloadConfidence />
           </div>
-          <DownloadButtons release={release} loading={loading} />
+          <div>
+            <DownloadButtons
+              release={release}
+              loading={loading}
+              primaryLabel="Download for Windows"
+            />
+          </div>
         </div>
       </div>
     </section>
