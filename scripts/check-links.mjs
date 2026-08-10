@@ -5,6 +5,7 @@ const root = process.cwd();
 const dist = path.join(root, 'dist');
 const htmlFiles = [
   'index.html',
+  path.join('why-us', 'index.html'),
   path.join('getting-started', 'index.html'),
   path.join('faq', 'index.html'),
   '404.html',

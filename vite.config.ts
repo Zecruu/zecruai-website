@@ -11,6 +11,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: page('./index.html'),
+        whyUs: page('./why-us/index.html'),
         gettingStarted: page('./getting-started/index.html'),
         faq: page('./faq/index.html'),
         notFound: page('./404.html'),

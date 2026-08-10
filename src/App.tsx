@@ -29,7 +29,7 @@ import {
 } from './download';
 import { rememberTwclid, trackDownload, trackVisit } from './conversion';
 
-export type RouteName = 'home' | 'getting-started' | 'faq' | 'not-found';
+export type RouteName = 'home' | 'why-us' | 'getting-started' | 'faq' | 'not-found';
 
 const githubRepoUrl = 'https://github.com/Zecruu/ZecruAI-Releases';
 const releasesUrl = 'https://github.com/Zecruu/ZecruAI-Releases/releases/latest';
@@ -207,6 +207,68 @@ const downloadExpectations = [
   'You stay in control of review and acceptance',
 ];
 
+const whyUsProblems = [
+  'Context gets lost when the project becomes bigger than one prompt.',
+  'New agents start cold unless someone manually repeats the history.',
+  'Agents can overwrite, duplicate, or drift when work has no clear owner.',
+  '“Done” messages are weak if they do not include tests, diffs, or observed evidence.',
+  'The human becomes the project manager, memory system, and QA reviewer at once.',
+];
+
+const whyUsDifferences = [
+  {
+    icon: Workflow,
+    title: 'Missions',
+    body: 'Every agent gets a clear goal, constraints, acceptance criteria, and a definition of done.',
+  },
+  {
+    icon: BrainCircuit,
+    title: 'Persistent context',
+    body: 'Agents can pick up from project notes, mission history, and durable decisions instead of starting cold.',
+  },
+  {
+    icon: TerminalSquare,
+    title: 'Multiple agent runtimes',
+    body: 'Coordinate Claude, Codex, Grok, API Direct models, and compatible tools from one control center.',
+  },
+  {
+    icon: GitBranch,
+    title: 'Planner and coder separation',
+    body: 'One layer can plan and review while another executes, so accountability is built into the workflow.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Checks and balances',
+    body: 'Use reports, commands, tests, diffs, and observed activity to reduce blind trust in vague output.',
+  },
+  {
+    icon: ListChecks,
+    title: 'Ownership and recovery',
+    body: 'Assign work to specific agents, reduce collisions, and resume or redirect work without losing the mission.',
+  },
+];
+
+const whyUsComparison = [
+  {
+    title: 'Traditional IDE workflow',
+    points: [
+      'One human edits a few files.',
+      'The task is small enough for one working context.',
+      'One assistant helps one user inside a chat or editor.',
+      'Project memory mostly lives in the developer’s head.',
+    ],
+  },
+  {
+    title: 'ZecruAI control layer',
+    points: [
+      'Work is split into missions with owners and acceptance criteria.',
+      'Context, plans, reports, and decisions survive across sessions.',
+      'Multiple agents or models can work under one visible process.',
+      'Verification evidence is reviewed before work is accepted.',
+    ],
+  },
+];
+
 const spineFrameFeatures = [
   'Today’s Patients dashboard and check-in/check-out flow',
   'Patient records, insurance, alerts, documents, and visit history',
@@ -219,6 +281,7 @@ const spineFrameFeatures = [
 export function currentRouteFromPath(pathname: string): RouteName {
   const path = pathname.toLowerCase();
   if (path.endsWith('/404.html')) return 'not-found';
+  if (path.includes('/why-us')) return 'why-us';
   if (path.includes('/getting-started')) return 'getting-started';
   if (path.includes('/faq')) return 'faq';
   return 'home';
@@ -338,16 +401,22 @@ function Header({ route }: { route: RouteName }) {
       : '../#download';
   return (
     <header className="border-b border-line bg-cream/95 backdrop-blur">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+      <nav className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <a href={routeHref(route, 'home')} className="flex items-center gap-3" aria-label="ZecruAI home">
           <img src={route === 'home' ? './icons/zecruai-icon-64.png' : '../icons/zecruai-icon-64.png'} alt="" className="h-9 w-9 rounded-md" />
           <span className="text-lg font-semibold">ZecruAI</span>
         </a>
-        <div className="flex items-center gap-2 text-sm text-stone-800">
-          <a className="nav-link hidden sm:inline-flex" href={routeHref(route, 'getting-started')}>
+        <div className="flex flex-wrap items-center gap-2 text-sm text-stone-800">
+          <a className="nav-link inline-flex" href={routeHref(route, 'home')}>
+            Home
+          </a>
+          <a className="nav-link inline-flex" href={routeHref(route, 'why-us')}>
+            Why Us?
+          </a>
+          <a className="nav-link inline-flex" href={routeHref(route, 'getting-started')}>
             Getting started
           </a>
-          <a className="nav-link hidden sm:inline-flex" href={routeHref(route, 'faq')}>
+          <a className="nav-link inline-flex" href={routeHref(route, 'faq')}>
             FAQ
           </a>
           <a className="primary-button hidden min-h-10 px-4 py-2 text-xs sm:inline-flex" href={downloadHref}>
@@ -889,6 +958,216 @@ function MissionFlowSection({ route }: { route: RouteName }) {
   );
 }
 
+function WhyUsPage({
+  route,
+  release,
+  loading,
+}: {
+  route: RouteName;
+  release: GitHubRelease | null;
+  loading: boolean;
+}) {
+  return (
+    <>
+      <section id="top" className="border-b border-line px-5 py-16 sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_0.85fr] lg:items-center">
+          <div>
+            <p className="section-kicker">Why ZecruAI</p>
+            <h1 className="mt-4 max-w-4xl text-5xl font-semibold leading-tight text-charcoal sm:text-6xl">
+              The control layer for AI software teams.
+            </h1>
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-stone-800">
+              IDEs were built for humans writing code. ZecruAI is built for humans managing AI
+              agents building software.
+            </p>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-stone-700">
+              AI coding is no longer just editing files. Real apps require missions, context,
+              handoffs, verification, recovery, and checks and balances. ZecruAI gives that work
+              a system.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a className="primary-button" href="#why-us-download">
+                <Download className="h-5 w-5" />
+                <span>Download ZecruAI</span>
+              </a>
+              <a className="secondary-button" href={route === 'home' ? '#mission-loop' : '../#mission-loop'}>
+                <Workflow className="h-5 w-5" />
+                <span>See how missions work</span>
+              </a>
+            </div>
+          </div>
+          <div className="rounded-lg border border-line bg-panel p-5 shadow-glow">
+            <p className="section-kicker">When an IDE is not enough</p>
+            <div className="mt-5 grid gap-3">
+              {[
+                'The project is larger than one prompt.',
+                'Multiple agents or models are involved.',
+                'Plans, decisions, and verification must survive across sessions.',
+                'One agent should build while another planner or reviewer checks the work.',
+              ].map((item) => (
+                <div key={item} className="flex gap-3 rounded-md border border-line bg-paper p-4">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-clay" />
+                  <p className="text-sm leading-6 text-stone-700">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line px-5 py-16 sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="section-kicker">The problem</p>
+            <h2 className="section-title">AI agents need more than a chat box.</h2>
+            <p className="section-copy">
+              Traditional IDE workflows are strong when one person is editing a few files and the
+              task fits in one working context. AI software work breaks down when the user has to
+              manually carry project memory, assign ownership, prevent collisions, and verify every
+              vague “done” report.
+            </p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {whyUsProblems.map((problem) => (
+              <div key={problem} className="flex gap-3 rounded-md border border-line bg-panel p-4">
+                <CircleHelp className="mt-1 h-5 w-5 shrink-0 text-clay" />
+                <p className="text-sm leading-6 text-stone-800">{problem}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-panel/60 px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="section-kicker">The ZecruAI difference</p>
+            <h2 className="section-title">Missions, memory, coordination, verification, and recovery.</h2>
+            <p className="section-copy">
+              ZecruAI does not ask you to blindly trust agents. It raises the floor around agentic
+              coding with structure: clear missions, durable context, assigned ownership, and
+              evidence a planner or human can review.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {whyUsDifferences.map((item) => (
+              <article key={item.title} className="feature-card">
+                <item.icon className="h-6 w-6 text-clay" />
+                <h3 className="mt-5 text-lg font-semibold text-charcoal">{item.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-stone-700">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line px-5 py-16 sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
+          {whyUsComparison.map((column) => (
+            <article key={column.title} className="rounded-lg border border-line bg-paper p-6">
+              <h2 className="text-2xl font-semibold text-charcoal">{column.title}</h2>
+              <ul className="mt-5 grid gap-3">
+                {column.points.map((point) => (
+                  <li key={point} className="flex gap-3 text-sm leading-6 text-stone-700">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-clay" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-panel/60 px-5 py-16 sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <p className="section-kicker">For different builders</p>
+            <h2 className="section-title">Structure without killing momentum.</h2>
+            <p className="section-copy">
+              ZecruAI is for creative builders and experienced developers who want faster AI work
+              without losing accountability.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <article className="feature-card">
+              <BrainCircuit className="h-6 w-6 text-clay" />
+              <h3 className="mt-5 text-lg font-semibold text-charcoal">For vibe coders</h3>
+              <p className="mt-3 text-sm leading-6 text-stone-700">
+                Vibe coders are not short on ideas. The hard part is turning fast ideas into
+                maintainable software without losing context or trusting vague AI output. ZecruAI
+                adds structure around the creative flow: plans, missions, verification, and durable
+                handoffs.
+              </p>
+            </article>
+            <article className="feature-card">
+              <Code2 className="h-6 w-6 text-clay" />
+              <h3 className="mt-5 text-lg font-semibold text-charcoal">For serious coders</h3>
+              <p className="mt-3 text-sm leading-6 text-stone-700">
+                Experienced developers do not need another autocomplete box. They need leverage
+                they can audit. ZecruAI helps turn AI agents into supervised workers: clear tasks,
+                visible evidence, and a history of what changed.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line px-5 py-16 sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div>
+            <p className="section-kicker">Checks and balances</p>
+            <h2 className="section-title">Checks and balances for AI agents.</h2>
+            <p className="section-copy">
+              AI agents are powerful, but unchecked agents drift. ZecruAI gives them missions,
+              asks for evidence, preserves decisions, and lets a planner verify what a coder
+              claims. The goal is not blind automation. The goal is supervised acceleration.
+            </p>
+          </div>
+          <div className="grid gap-3">
+            {[
+              'Mission specs keep goals, constraints, and done criteria explicit.',
+              'Planner verification separates claiming from accepting.',
+              'Reports can include command output, tests, builds, browser checks, and changed files.',
+              'Known gaps and blockers are surfaced instead of buried in chat scrollback.',
+            ].map((item) => (
+              <div key={item} className="flex gap-3 rounded-md border border-line bg-panel p-4">
+                <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-clay" />
+                <p className="text-sm leading-6 text-stone-800">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="why-us-download" className="px-5 py-16 sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-6 rounded-lg border border-line bg-panel p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <p className="section-kicker">Build bigger than one prompt</p>
+            <h2 className="mt-3 text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
+              If you are building bigger than a single prompt, you need more than an IDE.
+            </h2>
+            <p className="mt-4 max-w-3xl text-sm leading-6 text-stone-700">
+              You need a control layer: missions, memory, ownership, verification, and a reviewable
+              path from agent work to accepted software.
+            </p>
+          </div>
+          <div>
+            <DownloadButtons
+              release={release}
+              loading={loading}
+              primaryLabel="Download for Windows"
+            />
+            <a className="text-link mt-4" href={routeHref(route, 'getting-started')}>
+              Start building with AI agents <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 function GettingStartedPage({
   route,
   release,
@@ -1085,7 +1364,7 @@ function NotFoundPage({
             This page is not in the mission plan.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-800">
-            The ZecruAI site is still small: home, getting started, FAQ, releases, and GitHub.
+            The ZecruAI site is still small: home, why us, getting started, FAQ, releases, and GitHub.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a className="primary-button" href={routeHref(route, 'home')}>
@@ -1158,6 +1437,9 @@ function Footer({ route }: { route: RouteName }) {
       <div className="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-stone-700 md:flex-row md:items-center md:justify-between">
         <p>ZecruAI</p>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <a className="footer-link" href={routeHref(route, 'why-us')}>
+            Why Us?
+          </a>
           <a className="footer-link" href={routeHref(route, 'getting-started')}>
             Getting started
           </a>
@@ -1192,6 +1474,8 @@ function App({ initialRoute }: { initialRoute?: RouteName }) {
       <Header route={route} />
       {route === 'home' ? (
         <HomePage route={route} release={release} loading={loading} fromCache={fromCache} />
+      ) : route === 'why-us' ? (
+        <WhyUsPage route={route} release={release} loading={loading} />
       ) : route === 'getting-started' ? (
         <GettingStartedPage route={route} release={release} loading={loading} />
       ) : route === 'faq' ? (
