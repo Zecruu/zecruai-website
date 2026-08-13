@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { type MouseEvent, useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   BookOpenCheck,
@@ -27,7 +27,7 @@ import {
   writeCachedRelease,
   type GitHubRelease,
 } from './download';
-import { rememberTwclid, trackDownload, trackVisit } from './conversion';
+import { rememberTwclid, trackDownload, trackGoogleAdsDownloadConversion, trackVisit } from './conversion';
 
 export type RouteName = 'home' | 'why-us' | 'getting-started' | 'faq' | 'not-found';
 
@@ -358,12 +358,32 @@ function DownloadButtons({
   const windows = makeDownloadLink(release, 'windows');
   const macos = makeDownloadLink(release, 'macos');
   const windowsLabel = primaryLabel || windows.label;
+  const handleDownloadClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    platform: 'windows' | 'macos',
+    href: string,
+  ) => {
+    trackDownload(platform);
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    if (trackGoogleAdsDownloadConversion(href)) {
+      event.preventDefault();
+    }
+  };
   return (
     <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
       <a
         className="primary-button w-full sm:w-auto"
         href={windows.href}
-        onClick={() => trackDownload('windows')}
+        onClick={(event) => handleDownloadClick(event, 'windows', windows.href)}
       >
         <Download className="h-5 w-5" />
         <span>{windowsLabel}</span>
@@ -371,7 +391,7 @@ function DownloadButtons({
       <a
         className="secondary-button w-full sm:w-auto"
         href={macos.href}
-        onClick={() => trackDownload('macos')}
+        onClick={(event) => handleDownloadClick(event, 'macos', macos.href)}
       >
         <Download className="h-5 w-5" />
         <span>{macos.label}</span>

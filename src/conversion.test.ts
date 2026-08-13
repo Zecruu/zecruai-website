@@ -1,10 +1,12 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   buildAttributionPayload,
   buildDownloadConversionPayload,
+  GOOGLE_ADS_DOWNLOAD_SEND_TO,
   getOrCreateVisitorId,
   makeConversionId,
   rememberTwclid,
+  trackGoogleAdsDownloadConversion,
   VISITOR_ID_STORAGE_KEY,
   TWCLID_STORAGE_KEY,
 } from './conversion';
@@ -20,6 +22,12 @@ function storage(): Storage {
     get length() { return map.size; },
   };
 }
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 
 describe('conversion helpers', () => {
   it('remembers a valid twclid from the URL', () => {
@@ -87,5 +95,62 @@ describe('conversion helpers', () => {
     );
     expect(latest.utm_source).toBe('meta');
     expect(latest.ft_utm_source).toBe('google');
+  });
+
+  it('does not take over navigation when gtag is unavailable', () => {
+    const assign = vi.fn();
+    vi.stubGlobal('window', {
+      location: { assign },
+      setTimeout: vi.fn(),
+    });
+
+    expect(trackGoogleAdsDownloadConversion('https://github.com/Zecruu/ZecruAI-Releases/releases/latest')).toBe(false);
+    expect(assign).not.toHaveBeenCalled();
+  });
+
+  it('fires the Google Ads conversion event and navigates through the callback', () => {
+    const assign = vi.fn();
+    const setTimeout = vi.fn();
+    const gtag = vi.fn((...args: unknown[]) => {
+      const params = args[2] as { event_callback: () => void };
+      params.event_callback();
+    });
+    vi.stubGlobal('window', {
+      gtag,
+      location: { assign },
+      setTimeout,
+    });
+
+    const destination = 'https://github.com/Zecruu/ZecruAI-Releases/releases/latest';
+    expect(trackGoogleAdsDownloadConversion(destination)).toBe(true);
+    expect(gtag).toHaveBeenCalledWith('event', 'conversion', {
+      send_to: GOOGLE_ADS_DOWNLOAD_SEND_TO,
+      event_callback: expect.any(Function),
+    });
+    expect(setTimeout).toHaveBeenCalledWith(expect.any(Function), 1000);
+    expect(assign).toHaveBeenCalledTimes(1);
+    expect(assign).toHaveBeenCalledWith(destination);
+  });
+
+  it('uses a timeout fallback when the Google Ads callback does not run', () => {
+    const assign = vi.fn();
+    const setTimeout = vi.fn((callback: () => void) => {
+      callback();
+      return 1;
+    });
+    const gtag = vi.fn();
+    vi.stubGlobal('window', {
+      gtag,
+      location: { assign },
+      setTimeout,
+    });
+
+    const destination = 'https://github.com/Zecruu/ZecruAI-Releases/releases/latest';
+    expect(trackGoogleAdsDownloadConversion(destination)).toBe(true);
+    expect(gtag).toHaveBeenCalledWith('event', 'conversion', {
+      send_to: GOOGLE_ADS_DOWNLOAD_SEND_TO,
+      event_callback: expect.any(Function),
+    });
+    expect(assign).toHaveBeenCalledWith(destination);
   });
 });

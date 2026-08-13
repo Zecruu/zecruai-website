@@ -7,6 +7,13 @@ export const TWCLID_STORAGE_KEY = 'zecruai.twclid.v1';
 export const VISITOR_ID_STORAGE_KEY = 'zecruai.visitor_id.v1';
 export const FIRST_TOUCH_STORAGE_KEY = 'zecruai.first_touch.v1';
 export const VISIT_SESSION_KEY = 'zecruai.visit_tracked.v1';
+export const GOOGLE_ADS_DOWNLOAD_SEND_TO = 'AW-16853281502/o2m1CPfAqKwaEN7VouQ-';
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 type UtmKey = typeof UTM_KEYS[number];
@@ -124,6 +131,30 @@ export function trackDownload(platform: Platform): void {
     }).catch(() => {});
   } catch {
     // Never block the download for analytics.
+  }
+}
+
+export function trackGoogleAdsDownloadConversion(destinationUrl: string): boolean {
+  if (typeof window === 'undefined') return false;
+  if (!destinationUrl) return false;
+  if (typeof window.gtag !== 'function') return false;
+
+  let navigated = false;
+  const navigate = () => {
+    if (navigated) return;
+    navigated = true;
+    window.location.assign(destinationUrl);
+  };
+
+  try {
+    window.gtag('event', 'conversion', {
+      send_to: GOOGLE_ADS_DOWNLOAD_SEND_TO,
+      event_callback: navigate,
+    });
+    window.setTimeout(navigate, 1000);
+    return true;
+  } catch {
+    return false;
   }
 }
 
