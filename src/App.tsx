@@ -443,6 +443,13 @@ function Header({ route }: { route: RouteName }) {
           <a className="nav-link inline-flex" href={routeHref(route, 'faq')}>
             FAQ
           </a>
+          <a
+            className={`nav-link inline-flex ${route === 'zerufast' ? 'bg-clay/10 font-semibold text-clay' : ''}`}
+            href={routeHref(route, 'zerufast')}
+            aria-current={route === 'zerufast' ? 'page' : undefined}
+          >
+            ZeruFast
+          </a>
           <a className="primary-button hidden min-h-10 px-4 py-2 text-xs sm:inline-flex" href={downloadHref}>
             <Download className="h-4 w-4" />
             Download
@@ -473,6 +480,9 @@ function HomePage({
       <section id="top" className="relative border-b border-line">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
           <div className="flex flex-col justify-center">
+            <a className="section-kicker inline-flex items-center gap-2 self-start" href={routeHref(route, 'zerufast')}>
+              New: ZeruFast — early preview <ArrowUpRight className="h-4 w-4 shrink-0" />
+            </a>
             <h1 className="mt-3 max-w-4xl text-4xl font-semibold leading-tight text-charcoal sm:text-5xl lg:text-6xl">
               Your AI team. One free, local IDE.
             </h1>
