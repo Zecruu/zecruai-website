@@ -205,7 +205,7 @@ const missionLoopSteps = [
 
 const downloadExpectations = [
   'Free desktop download for Windows and macOS',
-  'Connect Claude Code, Codex, or a compatible provider',
+  'Connect Claude Code, Codex, Gemini CLI or Antigravity',
   'Open a local project and create a mission',
   'You stay in control of review and acceptance',
 ];
@@ -1475,7 +1475,7 @@ function ZeruFastPreview({ route }: { route: RouteName }) {
           <h2 className="mt-4 section-title">A language for people and AI agents to build with.</h2>
           <p className="mt-5 max-w-3xl text-base leading-7 text-stone-700">
             We’re building ZeruFast, a general-purpose language for apps, tools, software, and games.
-            Making it work well for AI coding agents and people is the design goal, not a proven result.
+            Making it work well for AI coding agents and people is the design goal.
           </p>
         </div>
         <div className="border-l-2 border-clay pl-6">
@@ -1503,8 +1503,7 @@ function ZeruFastPage({ route }: { route: RouteName }) {
         </h1>
         <p className="mt-7 text-xl leading-8 text-stone-800">
           ZeruFast is a new general-purpose programming language we’re building for apps, tools,
-          software, and games. Being easy for AI coding agents and people to write well is a design
-          goal. It has not been established as a measured advantage.
+          software, and games. Our design goal: a language that AI coding agents and people can both write well.
         </p>
         <div className="mt-12 space-y-10 text-base leading-7 text-stone-700">
           <div>
