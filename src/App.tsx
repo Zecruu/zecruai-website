@@ -10,7 +10,6 @@ import {
   Download,
   FolderOpen,
   GitBranch,
-  Github,
   HardDrive,
   KeyRound,
   Laptop,
@@ -29,7 +28,7 @@ import {
 } from './download';
 import { rememberTwclid, trackDownload, trackGoogleAdsDownloadConversion, trackVisit } from './conversion';
 
-export type RouteName = 'home' | 'why-us' | 'getting-started' | 'faq' | 'not-found';
+export type RouteName = 'home' | 'why-us' | 'getting-started' | 'faq' | 'zerufast' | 'not-found';
 
 const githubRepoUrl = 'https://github.com/Zecruu/ZecruAI-Releases';
 const releasesUrl = 'https://github.com/Zecruu/ZecruAI-Releases/releases/latest';
@@ -38,18 +37,18 @@ const contactEmail = 'mikedemchak135@gmail.com';
 const featureGroups = [
   {
     icon: Workflow,
-    title: 'Mission-based work',
-    body: 'Turn broad prompts into scoped software missions with goals, constraints, acceptance criteria, and a reviewable finish line.',
+    title: 'A live missions board',
+    body: 'See work in progress, assigned tasks, and completed missions. Open the agent conversation or mission thread, then close or reopen the work.',
   },
   {
     icon: GitBranch,
-    title: 'Assigned agents',
-    body: 'Put one software engineering agent on UI, another on tests, or a planner on review so parallel AI work stays owned instead of duplicated.',
+    title: 'One-click AI squads',
+    body: 'Start a planner and parallel coders from a Squad Template, with optional separate Git worktrees for each coder.',
   },
   {
     icon: BookOpenCheck,
-    title: 'Evidence-first reports',
-    body: 'Ask agents to report what changed and back it with tests, builds, browser checks, diffs, or terminal output.',
+    title: 'Git review in the workspace',
+    body: 'Inspect diffs, commit, push, and create or open a GitHub pull request from the workspace. Review the change before shipping.',
   },
   {
     icon: BrainCircuit,
@@ -58,8 +57,8 @@ const featureGroups = [
   },
   {
     icon: TerminalSquare,
-    title: 'Provider-aware control',
-    body: 'Connect Claude Code, Codex, or a compatible provider while ZecruAI coordinates the workflow around them.',
+    title: 'Your agents, your settings',
+    body: 'Choose supported runtimes and models. Control each agent’s built-in tools and project MCP servers, and whether a planner can change coder models or effort.',
   },
   {
     icon: HardDrive,
@@ -76,8 +75,8 @@ const gettingStartedSteps = [
   },
   {
     icon: TerminalSquare,
-    title: 'Connect a coding CLI',
-    body: 'The first-run wizard checks for Claude Code or Codex CLI and walks you through install or auth if needed.',
+    title: 'Bring your provider access',
+    body: 'Choose your runtime and model. Guided setup includes Claude Code, Codex CLI, Gemini CLI, and Antigravity; connect the accounts your choices need.',
   },
   {
     icon: FolderOpen,
@@ -86,8 +85,8 @@ const gettingStartedSteps = [
   },
   {
     icon: Workflow,
-    title: 'Spawn your first agent',
-    body: 'Launch an agent, give it a focused mission, and watch reports flow back in the workspace.',
+    title: 'Start your AI team',
+    body: 'Launch a planner and coders with a Squad Template. Give them a focused mission, then follow the work on the missions board.',
   },
 ];
 
@@ -95,12 +94,12 @@ const requirements = [
   {
     icon: Laptop,
     title: 'Desktop platform',
-    body: 'Windows 10+ or macOS. Linux is not supported yet.',
+    body: 'Published downloads: Windows x64 and macOS Apple Silicon. There is no Linux download in the current release.',
   },
   {
     icon: Code2,
-    title: 'CLI install path',
-    body: 'Node.js and npm are needed when the wizard installs Claude Code or Codex CLI for you.',
+    title: 'Guided runtime setup',
+    body: 'Setup shows the installs and account steps needed for your chosen runtime. Requirements vary by provider.',
   },
   {
     icon: KeyRound,
@@ -111,14 +110,18 @@ const requirements = [
 
 const faqs = [
   {
+    question: 'Is ZecruAI free?',
+    answer: 'The local desktop IDE is completely free. Bring your own supported provider subscription or API access; its charges and usage limits still apply. Optional Cloud coordination is described separately below.',
+  },
+  {
     question: 'What is ZecruAI?',
     answer:
-      'ZecruAI is a local-first desktop app for AI software development. Create missions, assign coding agents, review diffs and verification evidence, then accept the work yourself.',
+      'ZecruAI is a completely free, local multi-agent IDE. Bring your own supported subscriptions or API access to build apps, software, and games with a planner and coding agents on your machine.',
   },
   {
     question: 'Is ZecruAI an AI code editor or IDE?',
     answer:
-      'ZecruAI is not trying to replace your AI code editor or AI IDE. It is the command center above your coding agents: plan missions, assign work, track reports, and review evidence before you accept changes.',
+      'Yes. ZecruAI brings a local project workspace, AI team conversations, missions, browser tools, and Git review together. A planner can coordinate parallel coders while you inspect their work and decide what to ship.',
   },
   {
     question: 'How is this different from one coding chat or AI editor?',
@@ -162,7 +165,7 @@ const faqs = [
   },
   {
     question: 'Which platforms are supported?',
-    answer: 'Windows and macOS downloads are available today. Linux is not supported yet.',
+    answer: 'Windows x64 and Apple Silicon macOS downloads are available today. There is no Linux or Intel Mac download in the current release.',
   },
   {
     question: 'What does the Cloud plan cover?',
@@ -229,7 +232,7 @@ const whyUsDifferences = [
   {
     icon: TerminalSquare,
     title: 'Multiple agent runtimes',
-    body: 'Coordinate Claude, Codex, Grok, API Direct models, and compatible tools from one control center.',
+    body: 'Coordinate Claude Code, Codex CLI, Gemini CLI, and Antigravity from one local workspace.',
   },
   {
     icon: GitBranch,
@@ -250,7 +253,7 @@ const whyUsDifferences = [
 
 const whyUsComparison = [
   {
-    title: 'Traditional IDE workflow',
+    title: 'Working in one coding chat',
     points: [
       'One human edits a few files.',
       'The task is small enough for one working context.',
@@ -259,7 +262,7 @@ const whyUsComparison = [
     ],
   },
   {
-    title: 'ZecruAI control layer',
+    title: 'ZecruAI team workflow',
     points: [
       'Work is split into missions with owners and acceptance criteria.',
       'Context, plans, reports, and decisions survive across sessions.',
@@ -284,6 +287,7 @@ export function currentRouteFromPath(pathname: string): RouteName {
   if (path.includes('/why-us')) return 'why-us';
   if (path.includes('/getting-started')) return 'getting-started';
   if (path.includes('/faq')) return 'faq';
+  if (path.includes('/zerufast')) return 'zerufast';
   return 'home';
 }
 
@@ -423,7 +427,7 @@ function Header({ route }: { route: RouteName }) {
     <header className="border-b border-line bg-cream/95 backdrop-blur">
       <nav className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <a href={routeHref(route, 'home')} className="flex items-center gap-3" aria-label="ZecruAI home">
-          <img src={route === 'home' ? './icons/zecruai-icon-64.png' : '../icons/zecruai-icon-64.png'} alt="" className="h-9 w-9 rounded-md" />
+          <img src={route === 'home' || route === 'not-found' ? './icons/zecruai-icon-64.png' : '../icons/zecruai-icon-64.png'} alt="" className="h-9 w-9 rounded-md" />
           <span className="text-lg font-semibold">ZecruAI</span>
         </a>
         <div className="flex flex-wrap items-center gap-2 text-sm text-stone-800">
@@ -443,8 +447,8 @@ function Header({ route }: { route: RouteName }) {
             <Download className="h-4 w-4" />
             Download
           </a>
-          <a className="icon-link" href={githubRepoUrl} aria-label="GitHub releases repository">
-            <Github className="h-5 w-5" />
+          <a className="icon-link hidden sm:inline-flex" href={githubRepoUrl} aria-label="GitHub releases repository">
+            <ArrowUpRight className="h-5 w-5" />
           </a>
         </div>
       </nav>
@@ -469,14 +473,18 @@ function HomePage({
       <section id="top" className="relative border-b border-line">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
           <div className="flex flex-col justify-center">
-            <p className="section-kicker">Provider-neutral command center for AI coding agents</p>
             <h1 className="mt-3 max-w-4xl text-4xl font-semibold leading-tight text-charcoal sm:text-5xl lg:text-6xl">
-              Run AI coding agents as one software team.
+              Your AI team. One free, local IDE.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-800">
-              Keep using Claude Code, Codex, and compatible providers. ZecruAI turns them into a
-              multi-agent coding workflow for AI software development: missions, assigned owners,
-              progress reports, diffs, tests, builds, and browser checks you can review.
+              ZecruAI is a multi-agent powerhouse for building apps, software, and games on your
+              own machine. Bring your Claude Code, Codex, Gemini CLI, or Antigravity access.
+              Put a planner and parallel coders to work, then review their changes in one workspace.
+            </p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-stone-700">
+              Completely free desktop. Your provider’s subscription, API charges, and usage limits
+              still apply. Local execution does not mean local AI inference: your chosen provider
+              receives the context sent to its agents.
             </p>
             <div id="download" className="mt-8 scroll-mt-24">
               <p className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-clay">
@@ -559,6 +567,7 @@ function HomePage({
       <MissionFlowSection route={route} />
       <ProductShowcaseSection />
       <FeatureSection />
+      <ZeruFastPreview route={route} />
       <PricingSection />
       <FinalCta release={release} loading={loading} />
     </>
@@ -771,18 +780,17 @@ function DifferentiationSection() {
     <section className="border-b border-line px-5 py-14 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
-          <p className="section-kicker">AI IDE vs command center</p>
-          <h2 className="section-title">An AI editor gives you an assistant. ZecruAI gives you control.</h2>
+          <p className="section-kicker">A workspace for the whole team</p>
+          <h2 className="section-title">Give every agent a mission. Keep the work reviewable.</h2>
           <p className="section-copy">
-            Keep using the models and coding tools you already trust. ZecruAI adds the missing
-            layer above an AI code editor or AI IDE: missions, assignment, isolated project work,
-            and evidence you can review before accepting changes.
+            Bring the models and provider access you already use. ZecruAI brings missions,
+            assignment, isolated project work, and reviewable evidence into one local IDE.
           </p>
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
             {
-              title: 'Above the agent layer',
+              title: 'Coordinate your agents',
               body: 'ZecruAI coordinates supported agents and providers instead of asking you to bet the AI coding workflow on one assistant.',
             },
             {
@@ -994,11 +1002,11 @@ function WhyUsPage({
           <div>
             <p className="section-kicker">Why ZecruAI</p>
             <h1 className="mt-4 max-w-4xl text-5xl font-semibold leading-tight text-charcoal sm:text-6xl">
-              The control layer for AI software teams.
+              An IDE built around your AI team.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-stone-800">
-              IDEs were built for humans writing code. ZecruAI is built for humans managing AI
-              agents building software.
+              Build locally with a planner and parallel coding agents, then inspect their
+              conversations, missions, and Git changes in the same free IDE.
             </p>
             <p className="mt-4 max-w-3xl text-base leading-7 text-stone-700">
               AI coding is no longer just editing files. Real apps require missions, context,
@@ -1165,10 +1173,10 @@ function WhyUsPage({
           <div>
             <p className="section-kicker">Build bigger than one prompt</p>
             <h2 className="mt-3 text-3xl font-semibold leading-tight text-charcoal sm:text-4xl">
-              If you are building bigger than a single prompt, you need more than an IDE.
+              Bring your AI team into one free, local IDE.
             </h2>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-stone-700">
-              You need a control layer: missions, memory, ownership, verification, and a reviewable
+              Keep missions, memory, ownership, and verification together, with a reviewable
               path from agent work to accepted software.
             </p>
           </div>
@@ -1310,6 +1318,13 @@ function FAQPage({
 }) {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'FAQPage',
+        mainEntity: faqs.map(({ question, answer }) => ({
+          '@type': 'Question', name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+      }).replace(/</g, '\\u003c') }} />
       <section id="top" className="border-b border-line px-5 py-16 sm:px-8">
         <div className="mx-auto max-w-7xl">
           <p className="section-kicker">FAQ</p>
@@ -1384,7 +1399,7 @@ function NotFoundPage({
             This page is not in the mission plan.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-800">
-            The ZecruAI site is still small: home, why us, getting started, FAQ, releases, and GitHub.
+            Find the IDE overview, setup guide, FAQ, ZeruFast preview, and desktop releases through the site navigation.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a className="primary-button" href={routeHref(route, 'home')}>
@@ -1451,6 +1466,69 @@ function FinalCta({
   );
 }
 
+function ZeruFastPreview({ route }: { route: RouteName }) {
+  return (
+    <section id="zerufast-preview" className="border-y border-line px-5 py-16 sm:px-8">
+      <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-center">
+        <div>
+          <p className="section-kicker">ZeruFast · early preview</p>
+          <h2 className="mt-4 section-title">A language for people and AI agents to build with.</h2>
+          <p className="mt-5 max-w-3xl text-base leading-7 text-stone-700">
+            We’re building ZeruFast, a general-purpose language for apps, tools, software, and games.
+            Making it work well for AI coding agents and people is the design goal, not a proven result.
+          </p>
+        </div>
+        <div className="border-l-2 border-clay pl-6">
+          <p className="text-base leading-7 text-stone-700">
+            Its Rust-written compiler produces native programs. A real desktop design editor is
+            already serving as its proving ground. ZeruFast is in active development: not released,
+            with no download or release date yet.
+          </p>
+          <a className="mt-5 inline-flex items-center gap-2 text-link" href={routeHref(route, 'zerufast')}>
+            Read the ZeruFast preview <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ZeruFastPage({ route }: { route: RouteName }) {
+  return (
+    <section id="top" className="px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-4xl">
+        <p className="section-kicker">ZeruFast · early preview</p>
+        <h1 className="mt-4 text-5xl font-semibold leading-tight text-charcoal sm:text-6xl">
+          Building a language for people and AI agents.
+        </h1>
+        <p className="mt-7 text-xl leading-8 text-stone-800">
+          ZeruFast is a new general-purpose programming language we’re building for apps, tools,
+          software, and games. Being easy for AI coding agents and people to write well is a design
+          goal. It has not been established as a measured advantage.
+        </p>
+        <div className="mt-12 space-y-10 text-base leading-7 text-stone-700">
+          <div>
+            <h2 className="text-2xl font-semibold text-charcoal">Native programs, a real proving ground</h2>
+            <p className="mt-3">The compiler is written in Rust and produces native programs. In early,
+              internal benchmarks, those programs run in the same range as Rust. These are early
+              findings, not a general performance guarantee.</p>
+            <p className="mt-3">We’re already building a real desktop design editor with ZeruFast to
+              put the language to work on a substantial application.</p>
+          </div>
+          <div className="border-t border-line pt-8">
+            <h2 className="text-2xl font-semibold text-charcoal">In active development</h2>
+            <p className="mt-3">This is a preview announcement. ZeruFast is not released, there is no
+              download, and no release date has been set. More to share as development progresses.</p>
+          </div>
+        </div>
+        <a className="mt-10 inline-flex items-center gap-2 text-link" href={routeHref(route, 'home')}>
+          Back to the ZecruAI IDE <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
 function Footer({ route }: { route: RouteName }) {
   return (
     <footer className="border-t border-line px-5 py-8 sm:px-8">
@@ -1466,6 +1544,7 @@ function Footer({ route }: { route: RouteName }) {
           <a className="footer-link" href={routeHref(route, 'faq')}>
             FAQ
           </a>
+          <a className="footer-link" href={routeHref(route, 'zerufast')}>ZeruFast preview</a>
           <a className="footer-link" href={releasesUrl}>
             Releases
           </a>
@@ -1498,6 +1577,8 @@ function App({ initialRoute }: { initialRoute?: RouteName }) {
         <WhyUsPage route={route} release={release} loading={loading} />
       ) : route === 'getting-started' ? (
         <GettingStartedPage route={route} release={release} loading={loading} />
+      ) : route === 'zerufast' ? (
+        <ZeruFastPage route={route} />
       ) : route === 'faq' ? (
         <FAQPage route={route} release={release} loading={loading} />
       ) : (

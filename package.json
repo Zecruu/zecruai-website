@@ -8,9 +8,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
     "preview": "vite preview",
     "test": "vitest run",
-    "gate": "npm run test && npm run build && npm run check:links"
+    "gate": "npm run test && npm run build && npm run check:links && npm run check:seo"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

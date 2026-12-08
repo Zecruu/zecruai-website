@@ -14,6 +14,7 @@ export default defineConfig({
         whyUs: page('./why-us/index.html'),
         gettingStarted: page('./getting-started/index.html'),
         faq: page('./faq/index.html'),
+        zerufast: page('./zerufast/index.html'),
         notFound: page('./404.html'),
       },
     },

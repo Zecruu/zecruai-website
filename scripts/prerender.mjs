@@ -12,6 +12,7 @@ const pages = [
   { route: 'why-us', file: path.join('why-us', 'index.html') },
   { route: 'getting-started', file: path.join('getting-started', 'index.html') },
   { route: 'faq', file: path.join('faq', 'index.html') },
+  { route: 'zerufast', file: path.join('zerufast', 'index.html') },
   { route: 'not-found', file: '404.html' },
 ];
 

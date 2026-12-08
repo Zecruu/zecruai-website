@@ -8,6 +8,7 @@ const htmlFiles = [
   path.join('why-us', 'index.html'),
   path.join('getting-started', 'index.html'),
   path.join('faq', 'index.html'),
+  path.join('zerufast', 'index.html'),
   '404.html',
 ];
 
