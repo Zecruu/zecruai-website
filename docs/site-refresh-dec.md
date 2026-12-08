@@ -60,4 +60,6 @@ Review images: [desktop hero](site-refresh-dec/home-desktop.png), [mobile hero](
 
 Only the feature branch is authorized for push. `.github/workflows/pages.yml` (the existing Website workflow) is main-push/manual-only; no workflow/config was changed or manually dispatched. Vercel branch preview is expected from the existing integration, not a production deployment request. Preview URL will be recorded after the branch build, if exposed by the existing checks/deployments.
 
+Vercel Preview deployment `8387462165` completed successfully for implementation commit `515edf6ec161894caa35681a6246f213e1a5b182` at 2026-12-08 18:24:50 UTC: [review preview](https://zecruai-website-poobg70eh-zecruus-projects.vercel.app). This URL was obtained from GitHub deployment metadata; it was not opened in a browser or used to fire analytics. The follow-up documentation commit only records this receipt. Production/main remain unchanged.
+
 Not verified: search-engine indexing/rich-result eligibility, actual social crawler cache refresh, physical-device/assistive-technology testing, live conversion attribution, provider sign-in, runtime installers, or Cloud commercial terms. ZeruFast is only an announcement, with no download, signup, release date or proven AI-language advantage.
