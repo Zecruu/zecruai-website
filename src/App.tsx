@@ -20,6 +20,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import {
+  FALLBACK_FILE_HINT,
   fetchLatestRelease,
   makeDownloadLink,
   readCachedRelease,
@@ -404,6 +405,99 @@ function DownloadButtons({
   );
 }
 
+function BeforeYouInstall() {
+  const lines = [
+    'You need an AI subscription or API key from a provider such as Claude, ChatGPT/Codex or Gemini. ZecruAI itself is free; the provider\u2019s charges and limits are theirs.',
+    'Works on Windows 10/11 (64-bit) or a Mac with Apple Silicon. The download is about 145 MB on Windows and 172 MB on Mac.',
+    'The first time you open the app, you create a free ZecruAI account.',
+  ];
+  return (
+    <div className="mt-5 rounded-lg border border-line bg-panel p-4" data-testid="before-you-install">
+      <p className="text-sm font-semibold text-charcoal">Before you install</p>
+      <ul className="mt-2 grid gap-2 text-sm leading-6 text-stone-700">
+        {lines.map((item) => (
+          <li key={item} className="flex gap-2">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-clay" />
+            <span>{item}</span>
+          </li>
+        ))}
+        <li className="flex gap-2">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-clay" />
+          <span>
+            Windows will show a warning when you open the installer.{' '}
+            <a className="underline" href="#windows-warning">What to do</a>
+          </span>
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+function WindowsWarningSection() {
+  return (
+    <section id="windows-warning" className="scroll-mt-24 border-b border-line px-5 py-14 sm:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1fr] lg:items-center">
+        <div>
+          <p className="section-kicker">Windows install</p>
+          <h2 className="section-title">Windows says &ldquo;Windows protected your PC&rdquo;</h2>
+          <p className="section-copy">
+            This is expected for now. The ZecruAI installer is not yet code-signed, so Windows
+            SmartScreen shows a warning for any app it does not recognise. It is a warning about
+            the missing signature, not a statement that the file has been checked.
+          </p>
+          <ol className="mt-4 grid gap-2 text-sm leading-6 text-stone-800">
+            <li><strong>1.</strong> Click <strong>More info</strong> in the blue window.</li>
+            <li><strong>2.</strong> Click <strong>Run anyway</strong>.</li>
+          </ol>
+          <p className="mt-4 text-sm leading-6 text-stone-700">
+            Only do this for the installer you downloaded from this page or from the official
+            ZecruAI releases page. If you are not comfortable, you can wait or ask someone you trust.
+          </p>
+        </div>
+        <figure className="rounded-lg border border-line bg-panel p-5" aria-label="Illustration of the Windows warning steps">
+          <div className="rounded-md border border-line bg-paper p-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-600">Step 1</p>
+            <p className="mt-2 text-base font-semibold text-charcoal">Windows protected your PC</p>
+            <p className="mt-1 text-sm text-stone-700">Windows SmartScreen prevented an unrecognised app from starting.</p>
+            <span className="mt-3 inline-block rounded border border-stone-400 px-3 py-1 text-sm font-medium text-charcoal">More info</span>
+          </div>
+          <div className="mt-3 rounded-md border border-line bg-paper p-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-600">Step 2</p>
+            <p className="mt-2 text-sm text-stone-700">App: ZecruAI-Setup. Publisher: Unknown publisher.</p>
+            <span className="mt-3 inline-block rounded border border-stone-400 px-3 py-1 text-sm font-medium text-charcoal">Run anyway</span>
+          </div>
+          <figcaption className="mt-3 text-xs text-stone-600">Simple illustration, not a screenshot of the Windows window.</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+function WhatsNewSection() {
+  const items = [
+    ['Newest models, picked for you', 'Each model family now offers its newest version, including GPT-6.3 Astra and GPT-6.2 Sol, and your saved choices move to the newest one automatically.'],
+    ['A message box that grows as you type', 'Long messages no longer get squeezed into one line.'],
+    ['Talk instead of typing', 'Dictate your message with a speech model that runs on your computer.'],
+    ['See your plan usage', 'Check how much of your Claude, Codex or Antigravity plan you have used.'],
+  ];
+  return (
+    <section id="whats-new" className="scroll-mt-24 border-b border-line px-5 py-14 sm:px-8">
+      <div className="mx-auto max-w-7xl">
+        <p className="section-kicker">Where ZecruAI is today</p>
+        <h2 className="section-title">What is new in version 3.7.5</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {items.map(([title, body]) => (
+            <article key={title} className="feature-card">
+              <h3 className="text-lg font-semibold text-charcoal">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-stone-700">{body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function DownloadConfidence() {
   return (
     <ul className="mt-5 grid gap-2 text-sm leading-6 text-stone-700 sm:grid-cols-2">
@@ -511,10 +605,11 @@ function HomePage({
                 </a>
               </div>
               <DownloadConfidence />
+              <BeforeYouInstall />
               <p className="mt-3 text-sm text-stone-600">
                 {releaseVersion
                   ? `Latest public release: ${releaseVersion}.`
-                  : 'If live lookup is unavailable, both buttons open the latest-release page.'}
+                  : `If live lookup is unavailable, both buttons open the latest-release page. ${FALLBACK_FILE_HINT}`}
                 {fromCache ? ' Version loaded from this browser session.' : ''}
               </p>
             </div>
@@ -570,6 +665,8 @@ function HomePage({
         </div>
       </section>
 
+      <WindowsWarningSection />
+      <WhatsNewSection />
       <MissionLoopStrip />
       <ProblemSection />
       <SpineFrameProofSection />
@@ -1234,13 +1331,16 @@ function GettingStartedPage({
             <div className="rounded-lg border border-line bg-panel p-5">
               <DownloadButtons release={release} loading={loading} />
               <p className="mt-4 text-sm leading-6 text-stone-700">
-                The buttons use the public GitHub Releases channel and fall back to the
-                latest-release page if live lookup fails.
+                The buttons use the public GitHub Releases channel. If live lookup fails they
+                open the latest-release page. {FALLBACK_FILE_HINT}
               </p>
+              <BeforeYouInstall />
             </div>
           </div>
         </div>
       </section>
+
+      <WindowsWarningSection />
 
       <section className="border-b border-line px-5 py-16 sm:px-8">
         <div className="mx-auto max-w-7xl">

@@ -2,6 +2,8 @@ export const LATEST_RELEASE_API =
   'https://api.github.com/repos/Zecruu/ZecruAI-Releases/releases/latest';
 export const LATEST_RELEASE_URL = 'https://github.com/Zecruu/ZecruAI-Releases/releases/latest';
 export const RELEASE_CACHE_KEY = 'zecruai.latestRelease.v1';
+export const FALLBACK_FILE_HINT =
+  'On the releases page, open "Assets" and pick the file ending in .exe (Windows) or .dmg (Mac). Ignore the other files.';
 
 export type Platform = 'windows' | 'macos' | 'other';
 

@@ -70,4 +70,11 @@ describe('download helpers', () => {
     expect(linux.label).toBe('View latest release');
     expect(linux.isDirectAsset).toBe(false);
   });
+
+  it('never picks zip, blockmap or yml files from a full release asset list', () => {
+    const names = ['latest-mac.yml', 'latest.yml', 'ZecruAI-3.7.5-arm64-mac.zip', 'ZecruAI-3.7.5-arm64-mac.zip.blockmap', 'ZecruAI-3.7.5.dmg', 'ZecruAI-3.7.5.dmg.blockmap', 'ZecruAI-Setup-3.7.5.exe', 'ZecruAI-Setup-3.7.5.exe.blockmap'];
+    const full: GitHubRelease = { tag_name: 'v3.7.5', assets: names.map((name) => ({ name, browser_download_url: 'https://example.invalid/' + name })) };
+    expect(pickReleaseAsset(full, 'windows')?.name).toBe('ZecruAI-Setup-3.7.5.exe');
+    expect(pickReleaseAsset(full, 'macos')?.name).toBe('ZecruAI-3.7.5.dmg');
+  });
 });
