@@ -112,7 +112,7 @@ const requirements = [
 const faqs = [
   {
     question: 'Is ZecruAI free?',
-    answer: 'The local desktop IDE is completely free. Bring your own supported provider subscription or API access; its charges and usage limits still apply. Optional Cloud coordination is described separately below.',
+    answer: 'The local desktop IDE is completely free. Bring your own supported provider subscription or API access; its charges and usage limits still apply.',
   },
   {
     question: 'What is ZecruAI?',
@@ -162,16 +162,11 @@ const faqs = [
   {
     question: 'What model access do I need?',
     answer:
-      'Use a supported coding CLI, subscription, or API provider you choose. ZecruAI coordinates the workspace; model and provider usage is billed by your provider unless a plan explicitly says otherwise.',
+      'Use a supported coding CLI, subscription, or API provider you choose. ZecruAI coordinates the workspace; model and provider usage is billed by your provider.',
   },
   {
     question: 'Which platforms are supported?',
     answer: 'Windows x64 and Apple Silicon macOS downloads are available today. There is no Linux or Intel Mac download in the current release.',
-  },
-  {
-    question: 'What does the Cloud plan cover?',
-    answer:
-      'Cloud features cover coordination, relay, history, mobile command-center access, activity, restart, and needs-review or plan-approval flows. They do not automatically include hosted model usage.',
   },
   {
     question: 'What project context can providers see?',
@@ -1011,12 +1006,11 @@ function PricingSection() {
     <section className="border-b border-line px-5 py-16 sm:px-8">
       <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <p className="section-kicker">Plans and providers</p>
+          <p className="section-kicker">Free app, your providers</p>
           <h2 className="section-title">Use the right model for each job without betting on only one.</h2>
           <p className="section-copy">
-            ZecruAI Cloud is for coordination, relay, history, mobile command-center access, and
-            review workflows. ZecruAI coordinates the agents; model usage remains tied to the
-            supported CLIs and API providers you choose unless a plan explicitly says otherwise.
+            ZecruAI is free. It coordinates the agents on your computer; model usage remains tied
+            to the supported CLIs and API providers you choose.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
@@ -1032,8 +1026,8 @@ function PricingSection() {
           </article>
           <article className="pricing-card">
             <Workflow className="h-6 w-6 text-amber" />
-            <h3>Cloud command center</h3>
-            <p>Use relay, restart, activity, history, needs-review, and plan approvals when you are away.</p>
+            <h3>Local by default</h3>
+            <p>Missions, memory, and project files stay on your computer while agents do the work.</p>
           </article>
         </div>
       </div>
@@ -1403,7 +1397,7 @@ and report what changed plus verification evidence.`}
           <div className="rounded-lg border border-line bg-panel p-6">
             <h2 className="text-2xl font-semibold text-charcoal">Need the short answers?</h2>
             <p className="mt-3 text-sm leading-6 text-stone-700">
-              The FAQ covers pricing, keys, platforms, local execution, and what your chosen
+              The FAQ covers what is free, keys, platforms, local execution, and what your chosen
               provider can see.
             </p>
             <a className="secondary-button mt-6" href={routeHref(route, 'faq')}>
