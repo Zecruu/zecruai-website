@@ -470,16 +470,18 @@ function WindowsWarningSection() {
 
 function WhatsNewSection() {
   const items = [
-    ['Newest models, picked for you', 'Each model family now offers its newest version, including GPT-6.3 Astra and GPT-6.2 Sol, and your saved choices move to the newest one automatically.'],
-    ['A message box that grows as you type', 'Long messages no longer get squeezed into one line.'],
-    ['Talk instead of typing', 'Dictate your message with a speech model that runs on your computer.'],
-    ['See your plan usage', 'Check how much of your Claude, Codex or Antigravity plan you have used.'],
+    ['Projects open on your planner\'s chat', 'With no planner they open on the first coder\'s chat, and with no agents on the general channel with a prompt to add one.'],
+    ['Smooth scrolling in long chats', 'Scrolling up through a long chat is smooth and no longer snaps you back down to the bottom.'],
+    ['Claude models for Antigravity', 'Claude models can be selected for Antigravity agents.'],
+    ['Temporary Files Bin', 'Old agent scratch files are removed automatically, by default after 14 days or once they take up more than 20 GB in total. You can change both in Settings.'],
+    ['Rust file search', 'Agent file search and folder sizing run in the built-in Rust engine.'],
+    ['Account first', 'New users create a free ZecruAI account first. The Cloud plan is not offered for now.'],
   ];
   return (
     <section id="whats-new" className="scroll-mt-24 border-b border-line px-5 py-14 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <p className="section-kicker">Where ZecruAI is today</p>
-        <h2 className="section-title">What is new in version 3.7.5</h2>
+        <h2 className="section-title">What is new in version 3.7.6</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {items.map(([title, body]) => (
             <article key={title} className="feature-card">
